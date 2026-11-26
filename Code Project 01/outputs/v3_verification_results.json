@@ -1,0 +1,791 @@
+{
+  "tests": {
+    "total_tests": 30,
+    "total_passed": 30,
+    "total_failed": 0,
+    "total_errors": 0,
+    "pass_rate_pct": 100.0,
+    "groups": [
+      {
+        "group": "TestBidirectionalRagAndBenchmark",
+        "tests_run": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "group": "TestHttpEndpointsEndToEnd",
+        "tests_run": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "group": "TestMultiAgentAndMultiTurnChat",
+        "tests_run": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "group": "TestMultiSourceIngestion",
+        "tests_run": 4,
+        "passed": 4,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "group": "TestNeo4jKbDiabet",
+        "tests_run": 5,
+        "passed": 5,
+        "failed": 0,
+        "errors": 0
+      },
+      {
+        "group": "TestRLActionMaskingAndSafety",
+        "tests_run": 9,
+        "passed": 9,
+        "failed": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "runtime": {
+    "kb_stats": {
+      "database": "kb_diabet",
+      "backend_mode": "cypher_file_engine",
+      "cypher_file": "C:\\Users\\The Hoang\\Desktop\\Phát triển hệ thống thông minh\\2 bài mới bây giờ cần làm\\Code Project 01\\kb_diabet.cypher",
+      "total_nodes": 73,
+      "source_nodes": 7,
+      "chunk_nodes": 20,
+      "entity_nodes": 46,
+      "entity_categories": {
+        "Biomarker": 7,
+        "Complication": 7,
+        "Condition": 4,
+        "Disease": 4,
+        "Drug": 7,
+        "Intervention": 7,
+        "RiskFactor": 5,
+        "Symptom": 5
+      },
+      "total_relationships": 305,
+      "semantic_relations": 59,
+      "chunk_source_edges": 20,
+      "chunk_entity_mentions": 225,
+      "dynamic_rag_links": 1,
+      "relationship_breakdown": {
+        "CONTRAINDICATED_IN": 5,
+        "DIAGNOSED_BY": 7,
+        "FROM_SOURCE": 20,
+        "HAS_RISK_FACTOR": 5,
+        "HAS_SYMPTOM": 6,
+        "INTERACTS_WITH": 1,
+        "MANAGED_BY": 3,
+        "MAY_CAUSE": 8,
+        "MENTIONS": 225,
+        "MONITORS": 3,
+        "PRECURSOR_TO": 1,
+        "PREVENTED_BY": 6,
+        "RAG_LINKED_TO": 1,
+        "SUBSTITUTE_WHEN": 3,
+        "TREATED_BY": 11
+      }
+    },
+    "sources": [
+      {
+        "source_id": "WEB_WHO_2024",
+        "source_type": "WEB",
+        "publisher": "World Health Organization (WHO)",
+        "title": "Diabetes Fact Sheet & Diagnostic Criteria",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "language": "en/vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "WEB_CDC_2025",
+        "source_type": "WEB",
+        "publisher": "Centers for Disease Control and Prevention (CDC)",
+        "title": "Diabetes Testing: A1C, Fasting Blood Sugar & OGTT",
+        "url": "https://www.cdc.gov/diabetes/diabetes-testing/index.html",
+        "language": "en/vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "WEB_ADA_2025",
+        "source_type": "WEB",
+        "publisher": "American Diabetes Association (ADA)",
+        "title": "Diagnosis of Diabetes & Prediabetes Criteria",
+        "url": "https://diabetes.org/about-diabetes/diagnosis",
+        "language": "en/vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "WEB_VINMEC_OVERVIEW",
+        "source_type": "WEB",
+        "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+        "title": "Tiểu đường tuýp 2: Nguyên nhân, triệu chứng, chẩn đoán và điều trị",
+        "url": "https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042",
+        "language": "vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "WEB_VINMEC_REGIMEN",
+        "source_type": "WEB",
+        "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+        "title": "Phác đồ điều trị tiểu đường type 2",
+        "url": "https://www.vinmec.com/vie/bai-viet/phac-do-dieu-tri-tieu-duong-type-2-vi",
+        "language": "vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "WEB_LONGCHAU_DRUGS",
+        "source_type": "WEB",
+        "publisher": "Hệ thống Nhà thuốc Long Châu",
+        "title": "10 biểu hiện và cách xử lý hạ đường huyết kịp thời + Hướng dẫn dùng thuốc tiểu đường",
+        "url": "https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html",
+        "language": "vi",
+        "ingest_mode": "verified_snapshot"
+      },
+      {
+        "source_id": "PDF_BYT_5481_ADA",
+        "source_type": "PDF",
+        "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+        "title": "Tài liệu Dữ liệu Y khoa Chuẩn hóa Đái tháo đường Típ 2 (5 trang)",
+        "url": "file:///Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf",
+        "pdf_file": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf",
+        "page_count": 5,
+        "extractor_backend": "pure_python_cmap_parser",
+        "language": "vi",
+        "ingest_mode": "pdf_reader_parsed"
+      }
+    ],
+    "benchmark": [
+      {
+        "mode": "BM25",
+        "num_queries": 12,
+        "recall_at_1": 0.8333,
+        "recall_at_3": 0.9167,
+        "recall_at_5": 1.0,
+        "mrr": 0.8819,
+        "grounding_rate": 0.0,
+        "per_query": [
+          {
+            "id": "Q01",
+            "top3": [
+              "WHO_S1",
+              "CHK_PDF_P5_1",
+              "VINMEC_O2"
+            ],
+            "expected": [
+              "WHO_S1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q02",
+            "top3": [
+              "WHO_S2",
+              "CDC_S1",
+              "ADA_S1"
+            ],
+            "expected": [
+              "CDC_S1",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q03",
+            "top3": [
+              "CHK_PDF_P1_2",
+              "CDC_S2",
+              "WHO_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P1_2",
+              "CDC_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q04",
+            "top3": [
+              "CHK_PDF_P2_1",
+              "CHK_PDF_P2_2",
+              "CHK_PDF_P4_2"
+            ],
+            "expected": [
+              "CHK_PDF_P2_1",
+              "CHK_PDF_P2_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q05",
+            "top3": [
+              "CHK_PDF_P2_2",
+              "CHK_PDF_P4_1",
+              "LONGCHAU_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": false,
+            "rr": 0.25
+          },
+          {
+            "id": "Q06",
+            "top3": [
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P2_2",
+              "LONGCHAU_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q07",
+            "top3": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "expected": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q08",
+            "top3": [
+              "LONGCHAU_S1",
+              "CHK_PDF_P4_1",
+              "CHK_PDF_P4_2"
+            ],
+            "expected": [
+              "LONGCHAU_S1",
+              "CHK_PDF_P4_1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q09",
+            "top3": [
+              "CHK_PDF_P1_2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P4_2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P4_2"
+            ],
+            "hit_at_3": true,
+            "rr": 0.3333
+          },
+          {
+            "id": "Q10",
+            "top3": [
+              "CHK_PDF_P4_2",
+              "CHK_PDF_P4_1",
+              "LONGCHAU_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P4_2",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q11",
+            "top3": [
+              "CHK_PDF_P5_1",
+              "ADA_S1",
+              "CDC_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P5_1",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q12",
+            "top3": [
+              "CHK_PDF_P5_2",
+              "VINMEC_R1",
+              "WHO_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P5_2",
+              "CHK_PDF_P1_2",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          }
+        ]
+      },
+      {
+        "mode": "SVD_DENSE",
+        "num_queries": 12,
+        "recall_at_1": 0.9167,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.9583,
+        "grounding_rate": 0.0,
+        "per_query": [
+          {
+            "id": "Q01",
+            "top3": [
+              "WHO_S1",
+              "CHK_PDF_P5_1",
+              "CHK_PDF_P2_2"
+            ],
+            "expected": [
+              "WHO_S1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q02",
+            "top3": [
+              "CDC_S1",
+              "ADA_S1",
+              "WHO_S2"
+            ],
+            "expected": [
+              "CDC_S1",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q03",
+            "top3": [
+              "CHK_PDF_P1_2",
+              "CDC_S2",
+              "CHK_PDF_P1_1"
+            ],
+            "expected": [
+              "CHK_PDF_P1_2",
+              "CDC_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q04",
+            "top3": [
+              "CHK_PDF_P2_1",
+              "CHK_PDF_P2_2",
+              "CHK_PDF_P1_1"
+            ],
+            "expected": [
+              "CHK_PDF_P2_1",
+              "CHK_PDF_P2_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q05",
+            "top3": [
+              "CHK_PDF_P3_2",
+              "LONGCHAU_S2",
+              "CHK_PDF_P2_2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q06",
+            "top3": [
+              "CHK_PDF_P3_2",
+              "LONGCHAU_S2",
+              "CHK_PDF_P2_2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q07",
+            "top3": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P3_1"
+            ],
+            "expected": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q08",
+            "top3": [
+              "CHK_PDF_P4_1",
+              "LONGCHAU_S1",
+              "LONGCHAU_S2"
+            ],
+            "expected": [
+              "LONGCHAU_S1",
+              "CHK_PDF_P4_1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q09",
+            "top3": [
+              "CHK_PDF_P5_1",
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P1_2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P4_2"
+            ],
+            "hit_at_3": true,
+            "rr": 0.5
+          },
+          {
+            "id": "Q10",
+            "top3": [
+              "CHK_PDF_P4_2",
+              "CHK_PDF_P4_1",
+              "CHK_PDF_P3_2"
+            ],
+            "expected": [
+              "CHK_PDF_P4_2",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q11",
+            "top3": [
+              "CHK_PDF_P5_1",
+              "ADA_S1",
+              "CDC_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P5_1",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q12",
+            "top3": [
+              "CHK_PDF_P5_2",
+              "VINMEC_R1",
+              "WHO_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P5_2",
+              "CHK_PDF_P1_2",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          }
+        ]
+      },
+      {
+        "mode": "BIDIRECTIONAL_RAG_KB",
+        "num_queries": 12,
+        "recall_at_1": 0.9167,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.9583,
+        "grounding_rate": 1.0,
+        "per_query": [
+          {
+            "id": "Q01",
+            "top3": [
+              "WHO_S1",
+              "CHK_PDF_P1_2",
+              "CHK_PDF_P5_1"
+            ],
+            "expected": [
+              "WHO_S1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q02",
+            "top3": [
+              "CHK_PDF_P1_1",
+              "WHO_S2",
+              "CDC_S1"
+            ],
+            "expected": [
+              "CDC_S1",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 0.5
+          },
+          {
+            "id": "Q03",
+            "top3": [
+              "CHK_PDF_P1_2",
+              "CDC_S2",
+              "WHO_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P1_2",
+              "CDC_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q04",
+            "top3": [
+              "CHK_PDF_P2_2",
+              "CHK_PDF_P5_1",
+              "CHK_PDF_P2_1"
+            ],
+            "expected": [
+              "CHK_PDF_P2_1",
+              "CHK_PDF_P2_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q05",
+            "top3": [
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2",
+              "LONGCHAU_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q06",
+            "top3": [
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P2_2",
+              "VINMEC_O2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "VINMEC_R1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q07",
+            "top3": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "expected": [
+              "LONGCHAU_S2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q08",
+            "top3": [
+              "LONGCHAU_S1",
+              "CHK_PDF_P4_1",
+              "LONGCHAU_S2"
+            ],
+            "expected": [
+              "LONGCHAU_S1",
+              "CHK_PDF_P4_1"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q09",
+            "top3": [
+              "CHK_PDF_P4_2",
+              "CHK_PDF_P3_1",
+              "CHK_PDF_P3_2"
+            ],
+            "expected": [
+              "CHK_PDF_P3_2",
+              "CHK_PDF_P4_2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q10",
+            "top3": [
+              "CHK_PDF_P4_2",
+              "CHK_PDF_P4_1",
+              "CHK_PDF_P3_2"
+            ],
+            "expected": [
+              "CHK_PDF_P4_2",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q11",
+            "top3": [
+              "CHK_PDF_P5_1",
+              "VINMEC_O2",
+              "WHO_S1"
+            ],
+            "expected": [
+              "CHK_PDF_P5_1",
+              "VINMEC_O2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          },
+          {
+            "id": "Q12",
+            "top3": [
+              "CHK_PDF_P5_2",
+              "VINMEC_R1",
+              "WHO_S2"
+            ],
+            "expected": [
+              "CHK_PDF_P5_2",
+              "CHK_PDF_P1_2",
+              "WHO_S2"
+            ],
+            "hit_at_3": true,
+            "rr": 1.0
+          }
+        ]
+      }
+    ],
+    "case4_egfr28": {
+      "patient_code": "BN-04-EGFR28",
+      "probability": 0.72,
+      "risk_level": "CAO",
+      "action_masking": {
+        "state_key": "HIGH_OR_CONFLICT",
+        "action_id": 2,
+        "action_text": "Chỉ định Khám chuyên khoa Nội tiết + Xét nghiệm khẳng định (HbA1c, OGTT) + Tầm soát biến chứng tim thận mắt",
+        "raw_q_values": [
+          1.2,
+          7.4,
+          15.6,
+          5.2
+        ],
+        "action_mask": [
+          -1000000000.0,
+          -1000000000.0,
+          0.0,
+          0.0
+        ],
+        "masked_actions": [
+          0,
+          1
+        ],
+        "veto_applied": true,
+        "veto_reasons": [
+          "MASK-EGFR-METFORMIN: eGFR < 30 mL/phút + Metformin, cấm trì hoãn tại nhà; phải chuyển Action 2/3."
+        ]
+      },
+      "safety_audit": {
+        "passed": true,
+        "rules_checked": 7,
+        "violations": [],
+        "violation_details": []
+      },
+      "citations_count": 9,
+      "web_pdf_citations": [
+        {
+          "chunk_id": "CHK_PDF_P3_1",
+          "source_type": "PDF",
+          "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+          "reference": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3",
+          "heading": "3.1. Metformin và phân tầng theo độ lọc cầu thận ước tính (eGFR)"
+        },
+        {
+          "chunk_id": "CHK_PDF_P5_1",
+          "source_type": "PDF",
+          "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+          "reference": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 5",
+          "heading": "5.1. Lịch sàng lọc biến chứng mạch máu nhỏ - mạch máu lớn và chăm sóc bàn chân"
+        },
+        {
+          "chunk_id": "CHK_PDF_P3_2",
+          "source_type": "PDF",
+          "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+          "reference": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3",
+          "heading": "3.2. Nhóm SGLT2, Sulfonylurea, Pioglitazone và Liệu pháp Insulin"
+        }
+      ],
+      "latency_ms": 4.6
+    },
+    "multiturn_chat_demo": {
+      "turn1_query": "Bệnh nhân eGFR = 28 đang uống Metformin cần lưu ý gì?",
+      "turn1_top_citation": {
+        "chunk_id": "CHK_PDF_P3_1",
+        "source_type": "PDF",
+        "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+        "reference": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3",
+        "heading": "3.1. Metformin và phân tầng theo độ lọc cầu thận ước tính (eGFR)"
+      },
+      "turn1_safety_passed": true,
+      "turn2_query": "Vậy đổi sang thuốc nào an toàn hơn?",
+      "turn2_followup_context": "Bệnh nhân eGFR = 28 đang uống Metformin cần lưu ý gì?",
+      "turn2_top_citation": {
+        "chunk_id": "CHK_PDF_P3_1",
+        "source_type": "PDF",
+        "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+        "reference": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3",
+        "heading": "3.1. Metformin và phân tầng theo độ lọc cầu thận ước tính (eGFR)"
+      },
+      "turn2_safety_passed": true
+    }
+  }
+}

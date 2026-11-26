@@ -1,0 +1,10 @@
+SOURCE_ID: WEB_VINMEC_REGIMEN
+PUBLISHER: Hệ thống Y tế ĐKQT Vinmec
+TITLE: Phác đồ điều trị tiểu đường type 2
+URL: https://www.vinmec.com/vie/bai-viet/phac-do-dieu-tri-tieu-duong-type-2-vi
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Phác đồ điều trị toàn diện: Lối sống, Thuốc uống và Insulin
+Phác đồ điều trị tiểu đường type 2 tại Vinmec kết hợp đa mô thức nhằm duy trì HbA1c, đường huyết đói và sau ăn trong ngưỡng an toàn: (1) Dinh dưỡng khoa học: hạn chế tinh bột hấp thu nhanh, đường ngọt, gạo trắng xát kỹ và chất béo bão hòa/nội tạng; tăng cường rau xanh và chất xơ, chia nhỏ bữa ăn; (2) Vận động thể lực đều đặn tối thiểu 30 phút mỗi ngày (đi bộ, bơi lội, đạp xe) để tăng nhạy cảm insulin; (3) Thuốc uống hạ đường huyết (nhóm tăng nhạy insulin Metformin, kích thích tụy tiết insulin Sulfonylurea, ức chế SGLT2) theo chỉ định bác sĩ; (4) Liệu pháp tiêm Insulin ngoại sinh khi tế bào beta suy giảm nặng hoặc không đáp ứng thuốc uống; (5) Theo dõi đường huyết tại nhà, kiểm tra HbA1c định kỳ và kiểm soát huyết áp, mỡ máu.
+Entities: BIO_HBA1C, CMP_HYPOGLYCEMIA, DIS_T2D, DRG_INSULIN, DRG_METFORMIN, DRG_SGLT2I, DRG_SU, HbA1c, Healthy Diet, INT_BP_LIPID, INT_DIET_VIETNAM, INT_LIFESTYLE_150, Insulin Therapy, Metformin, Physical Activity, RISK_FAMILY_HTN, RISK_SEDENTARY, SGLT2 Inhibitor, Sulfonylurea (Gliclazide)

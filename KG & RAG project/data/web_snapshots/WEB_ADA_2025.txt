@@ -1,0 +1,10 @@
+SOURCE_ID: WEB_ADA_2025
+PUBLISHER: American Diabetes Association (ADA)
+TITLE: Diagnosis of Diabetes & Prediabetes Criteria
+URL: https://diabetes.org/about-diabetes/diagnosis
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Tiêu chuẩn chẩn đoán ADA: FPG, A1C, OGTT và xét nghiệm xác nhận
+Hiệp hội Đái tháo đường Hoa Kỳ (ADA) xác định 3 xét nghiệm chính gồm A1C, Đường huyết đói (FPG) và Nghiệm pháp dung nạp glucose 2 giờ (OGTT). Khi không có triệu chứng tăng đường huyết kinh điển (khát nhiều, tiểu nhiều, sụt cân không rõ nguyên nhân kèm đường huyết bất kỳ >= 200 mg/dL), bác sĩ cần lặp lại xét nghiệm hoặc dùng một xét nghiệm thứ hai vào ngày khác để khẳng định chẩn đoán. Tiền đái tháo đường bao gồm rối loạn đường huyết đói (IFG: 100-125 mg/dL), rối loạn dung nạp glucose (IGT: OGTT 2h 140-199 mg/dL) và HbA1c 5.7-6.4%.
+Entities: 2h OGTT 75g, BIO_FPG, BIO_HBA1C, BIO_OGTT, BIO_RPG, DIS_PREDIAB, DIS_T2D, Fasting Plasma Glucose (FPG), HbA1c, Hyperglycaemia, Prediabetes, SYM_4T

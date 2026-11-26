@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KẾT QUẢ DEMO KB + NEO4J + RAG BIDIRECTIONAL (Kb_diabet)</title>
+<style>
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #F1F5F9; color: #0F172A; margin: 0; padding: 24px; line-height: 1.55; }
+  .container { max-width: 1240px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #fff; padding: 28px 32px; border-radius: 14px; margin-bottom: 22px; }
+  .hero h1 { margin: 0 0 8px 0; font-size: 24px; }
+  .hero p { margin: 0; opacity: 0.9; font-size: 14.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 16px 18px; border-left: 5px solid #2563EB; box-shadow: 0 2px 6px rgba(15,23,42,0.06); }
+  .kpi .val { font-size: 26px; font-weight: 700; color: #1E3A8A; }
+  .kpi .lbl { font-size: 12.5px; color: #475569; margin-top: 4px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+  h2 { margin-top: 0; color: #0F172A; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  th, td { border: 1px solid #CBD5E1; padding: 9px 11px; text-align: left; }
+  th { background: #F8FAFC; font-weight: 700; color: #1E293B; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge-web { background: #2563EB; }
+  .badge-pdf { background: #DC2626; }
+  .fig-box { text-align: center; margin: 14px 0; }
+  .fig-box img { max-width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; }
+  .fig-cap { font-size: 12.5px; color: #475569; margin-top: 6px; font-style: italic; }
+  .case-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; margin-bottom: 12px; }
+  .case-head h3 { margin: 0; font-size: 16.5px; flex: 1; }
+  .case-num { background: #EA580C; color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .timing { background: #ECFDF5; color: #047857; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .query-box { background: #F8FAFC; border-left: 4px solid #3B82F6; padding: 10px 14px; border-radius: 6px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 880px) { .two-col { grid-template-columns: 1fr; } }
+  .subpanel { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px; }
+  .subpanel h4 { margin: 0 0 8px 0; color: #1E3A8A; }
+  .subpanel h5 { margin: 10px 0 6px 0; color: #334155; }
+  pre { background: #0F172A; color: #E2E8F0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 11.8px; }
+  .alert { padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; font-size: 12.8px; }
+  .alert-critical { background: #FEE2E2; border-left: 4px solid #DC2626; color: #7F1D1D; }
+  .alert-high { background: #FFEDD5; border-left: 4px solid #EA580C; color: #7C2D12; }
+  .alert-moderate { background: #FEF9C3; border-left: 4px solid #CA8A04; color: #713F12; }
+  .alert-low, .alert-info { background: #E0F2FE; border-left: 4px solid #0284C7; color: #0C4A6E; }
+  code { background: #E2E8F0; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>KẾT QUẢ THỰC NGHIỆM: HỆ THỐNG `KB + RAG` VỚI NEO4J (`Kb_diabet`)</h1>
+    <p>Tích hợp 6 Link Web Y khoa chuẩn + 1 File PDF Dữ liệu (5 trang) | Kết nối hai chiều <strong>RAG &#8596; Kb_diabet</strong> qua <code>rag_kb_link.py</code> &amp; Script <code>kb_diabet.cypher</code></p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">7</div><div class="lbl">Nguồn dữ liệu (6 Web Links + 1 PDF)</div></div>
+    <div class="kpi"><div class="val">73</div><div class="lbl">Tổng Node (`:Source`, `:Chunk`, `:Entity`)</div></div>
+    <div class="kpi"><div class="val">305</div><div class="lbl">Tổng Quan hệ trong `kb_diabet.cypher`</div></div>
+    <div class="kpi"><div class="val">100.0%</div><div class="lbl">Recall@3 (RAG &#8596; Kb_diabet RRF)</div></div>
+    <div class="kpi"><div class="val">95.8%</div><div class="lbl">MRR (RAG &#8596; Kb_diabet RRF)</div></div>
+  </div>
+
+  <div class="card">
+    <h2>1. Nguồn Dữ Liệu Đầu Vào (6 Trang Web + 1 File PDF)</h2>
+    <table>
+      <thead><tr><th>Loại</th><th>Mã nguồn</th><th>Tổ chức phát hành</th><th>Tiêu đề</th><th>Đường dẫn / URL</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_WHO_2024</strong></td><td>World Health Organization (WHO)</td><td>Diabetes Fact Sheet &amp; Diagnostic Criteria</td><td><code>https://www.who.int/news-room/fact-sheets/detail/diabetes</code></td></tr><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_CDC_2025</strong></td><td>Centers for Disease Control and Prevention (CDC)</td><td>Diabetes Testing: A1C, Fasting Blood Sugar &amp; OGTT</td><td><code>https://www.cdc.gov/diabetes/diabetes-testing/index.html</code></td></tr><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_ADA_2025</strong></td><td>American Diabetes Association (ADA)</td><td>Diagnosis of Diabetes &amp; Prediabetes Criteria</td><td><code>https://diabetes.org/about-diabetes/diagnosis</code></td></tr><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_VINMEC_OVERVIEW</strong></td><td>Hệ thống Y tế ĐKQT Vinmec</td><td>Tiểu đường tuýp 2: Nguyên nhân, triệu chứng, chẩn đoán và điều trị</td><td><code>https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042</code></td></tr><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_VINMEC_REGIMEN</strong></td><td>Hệ thống Y tế ĐKQT Vinmec</td><td>Phác đồ điều trị tiểu đường type 2</td><td><code>https://www.vinmec.com/vie/bai-viet/phac-do-dieu-tri-tieu-duong-type-2-vi</code></td></tr><tr><td><span class='badge badge-web'>WEB</span></td><td><strong>WEB_LONGCHAU_DRUGS</strong></td><td>Hệ thống Nhà thuốc Long Châu</td><td>10 biểu hiện và cách xử lý hạ đường huyết kịp thời + Hướng dẫn dùng thuốc tiểu đường</td><td><code>https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html</code></td></tr><tr><td><span class='badge badge-pdf'>PDF</span></td><td><strong>PDF_BYT_5481_ADA</strong></td><td>Bộ Y tế VN (QĐ 5481/QĐ-BYT) &amp; ADA Standards of Care</td><td>Tài liệu Dữ liệu Y khoa Chuẩn hóa Đái tháo đường Típ 2 (5 trang)</td><td><code>file:///Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf</code></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Kiến Trúc Kết Nối Hai Chiều &amp; Đồ Thị Tri Thức `Kb_diabet`</h2>
+    <div class="fig-box">
+      <img src="outputs/fig_kb_diabet_schema.png" alt="Kiến trúc hai chiều RAG <-> Kb_diabet">
+      <div class="fig-cap">Hình 1: Sơ đồ code link hai chiều giữa RAG Pipeline (BM25 + SVD Dense Vector + RRF) và Neo4j Knowledge Base `Kb_diabet`.</div>
+    </div>
+    <div class="fig-box">
+      <img src="outputs/fig_kb_diabet_network.png" alt="Đồ thị Neo4j Kb_diabet">
+      <div class="fig-cap">Hình 2: Biểu diễn đồ thị đa nhãn Neo4j `Kb_diabet` liên kết bệnh lý, chỉ dấu sinh hóa, thuốc, chống chỉ định và nguồn Web/PDF.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. So Sánh Hiệu Năng Thực Nghiệm (12 Câu Hỏi Lâm Sàng)</h2>
+    <table>
+      <thead><tr><th>Phương pháp</th><th>Recall@1</th><th>Recall@3</th><th>Recall@5</th><th>MRR</th><th>Citation Grounding</th></tr></thead>
+      <tbody><tr><td><strong>BM25</strong></td><td>83.33%</td><td>91.67%</td><td>100.00%</td><td>88.19%</td><td>0.00%</td></tr><tr><td><strong>SVD_DENSE</strong></td><td>91.67%</td><td>100.00%</td><td>100.00%</td><td>95.83%</td><td>0.00%</td></tr><tr><td><strong>BIDIRECTIONAL_RAG_KB</strong></td><td>91.67%</td><td>100.00%</td><td>100.00%</td><td>95.83%</td><td>100.00%</td></tr></tbody>
+    </table>
+    <div class="fig-box">
+      <img src="outputs/fig_rag_kb_benchmark.png" alt="Biểu đồ Benchmark">
+      <div class="fig-cap">Hình 3: So sánh định lượng BM25, SVD Dense Vector và Bidirectional RAG &#8596; Kb_diabet (RRF).</div>
+    </div>
+    <p><strong>Kiểm chứng ghi ngược RAG &#8594; Kb_diabet (<code>:RAG_LINKED_TO</code>):</strong> Trạng thái = <code>{&#x27;status&#x27;: &#x27;linked&#x27;, &#x27;record&#x27;: {&#x27;chunk_id&#x27;: &#x27;WHO_S1&#x27;, &#x27;entity_id&#x27;: &#x27;INT_BP_LIPID&#x27;, &#x27;confidence&#x27;: 0.91, &#x27;reason&#x27;: &#x27;Verified co-occurrence between cardiovascular mortality (~10% in WHO_S1) and BP/Lipid target control&#x27;}}</code></p>
+  </div>
+
+  <h2>4. Kết Quả Chi Tiết 5 Kịch Bản Lâm Sàng End-to-End</h2>
+  
+        <div class="card case-card">
+          <div class="case-head">
+            <span class="case-num">Kịch bản 1</span>
+            <h3>Sàng lọc Tiền Đái tháo đường &amp; BMI chuẩn Châu Á (Web CDC + PDF Trang 1)</h3>
+            <span class="timing">3.98 ms</span>
+          </div>
+          <p class="query-box"><strong>Câu hỏi:</strong> Nam 42 tuổi có FPG = 112 mg/dL, HbA1c = 6.1%, BMI = 24.3 kg/m2 có bị tiền đái tháo đường không và cần can thiệp thế nào?<br>
+          <small><strong>Hồ sơ bệnh nhân:</strong> <code>{&quot;fpg&quot;: 112, &quot;hba1c&quot;: 6.1, &quot;bmi&quot;: 24.3}</code></small></p>
+          <div class="two-col">
+            <div class="subpanel">
+              <h4>Chiều 1: RAG &#8594; Kb_diabet</h4>
+              <p><strong>Seed Entities:</strong> <code>DIS_PREDIAB, DIS_T2D, BIO_HBA1C, BIO_FPG, BIO_BMI_ASIA, INT_LIFESTYLE_150, INT_DIET_VIETNAM, RISK_OVERWEIGHT</code></p>
+              <div class='alert alert-moderate'><strong>[MODERATE] PREDIABETES_INTERVENTION</strong>: Đảo ngược được bằng can thiệp lối sống tích cực (giảm &gt;= 7% cân nặng, vận động &gt;= 150 phút/tuần).</div><div class='alert alert-moderate'><strong>[MODERATE] BMI_ASIA_OVERWEIGHT</strong>: BMI = 24.3 kg/m2 thuộc ngưỡng Thừa cân chuẩn Châu Á (23.0 - 24.9 kg/m2), cần tầm soát ĐTĐ.</div>
+              <h5>Triples suy luận nổi bật:</h5>
+              <ul><li><code>(Tiền đái tháo đường (IFG / IGT)) -[:PRECURSOR_TO]-> (Đái tháo đường típ 2)</code>: Tiền ĐTĐ tiến triển thành ĐTĐ típ 2 nếu không can thiệp lối sống</li><li><code>(Tiền đái tháo đường (IFG / IGT)) -[:DIAGNOSED_BY]-> (Chỉ số HbA1c)</code>: HbA1c tiền ĐTĐ 5.7% - 6.4%</li><li><code>(Tiền đái tháo đường (IFG / IGT)) -[:DIAGNOSED_BY]-> (Glucose huyết tương lúc đói (FPG))</code>: IFG 100 - 125 mg/dL</li><li><code>(Tiền đái tháo đường (IFG / IGT)) -[:DIAGNOSED_BY]-> (Nghiệm pháp dung nạp Glucose 2 giờ (OGTT 75g))</code>: IGT 140 - 199 mg/dL</li></ul>
+              <h5>Cypher Query thực thi:</h5>
+              <pre>MATCH p=(e:Entity)-[r*1..2]-(n) WHERE e.id IN [&#x27;DIS_PREDIAB&#x27;, &#x27;DIS_T2D&#x27;, &#x27;BIO_HBA1C&#x27;, &#x27;BIO_FPG&#x27;, &#x27;BIO_BMI_ASIA&#x27;, &#x27;INT_LIFESTYLE_150&#x27;, &#x27;INT_DIET_VIETNAM&#x27;, &#x27;RISK_OVERWEIGHT&#x27;] AND NOT n:Chunk AND NOT n:Source RETURN p LIMIT 60;</pre>
+            </div>
+            <div class="subpanel">
+              <h4>Chiều 2: Kb_diabet &#8594; RAG (RRF Hybrid)</h4>
+              <p><strong>Mở rộng từ khóa đồ thị:</strong> 12 cụm khái niệm & từ đồng nghĩa y khoa</p>
+              <h5>Top 3 Bằng chứng truy xuất (Web + PDF):</h5>
+              <ol><li><span class='badge badge-pdf'>PDF</span> <strong>1.2. Tiêu chuẩn Tiền đái tháo đường (Prediabetes) và Phân loại BMI Châu Á</strong> (<code>RRF=0.2864</code>, <code>KB-Link=6.5</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 1</code></small></li><li><span class='badge badge-web'>WEB</span> <strong>Đường huyết đói (FPG), OGTT và khuyến cáo tầm soát CDC</strong> (<code>RRF=0.2486</code>, <code>KB-Link=4.6</code>)<br><small>Nguồn: <code>https://www.cdc.gov/diabetes/diabetes-testing/index.html</code></small></li><li><span class='badge badge-web'>WEB</span> <strong>Ngưỡng chẩn đoán FPG, HbA1c và OGTT theo WHO</strong> (<code>RRF=0.2249</code>, <code>KB-Link=4.1</code>)<br><small>Nguồn: <code>https://www.who.int/news-room/fact-sheets/detail/diabetes</code></small></li></ol>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card case-card">
+          <div class="case-head">
+            <span class="case-num">Kịch bản 2</span>
+            <h3>Cảnh báo Chống chỉ định Tuyệt đối Metformin khi eGFR &lt; 30 &amp; Thuốc thay thế (PDF Trang 3 + Web Vinmec)</h3>
+            <span class="timing">3.11 ms</span>
+          </div>
+          <p class="query-box"><strong>Câu hỏi:</strong> Bệnh nhân eGFR = 28 mL/phút, HbA1c = 7.4%, BMI = 25.6 đang uống Metformin cần xử trí ra sao và đổi sang thuốc nào an toàn?<br>
+          <small><strong>Hồ sơ bệnh nhân:</strong> <code>{&quot;hba1c&quot;: 7.4, &quot;egfr&quot;: 28, &quot;bmi&quot;: 25.6, &quot;medications&quot;: [&quot;Metformin&quot;]}</code></small></p>
+          <div class="two-col">
+            <div class="subpanel">
+              <h4>Chiều 1: RAG &#8594; Kb_diabet</h4>
+              <p><strong>Seed Entities:</strong> <code>BIO_EGFR, BIO_HBA1C, DRG_METFORMIN, BIO_BMI_ASIA, CND_EGFR_LT30, DIS_T2D, RISK_OVERWEIGHT, CMP_NEPHROPATHY, CMP_LACTIC_ACID, DRG_DPP4I, DRG_SGLT2I</code></p>
+              <div class='alert alert-high'><strong>[HIGH] DIAGNOSIS_DIABETES</strong>: Thỏa mãn tiêu chí sinh hóa Đái tháo đường (cần lặp lại xét nghiệm ngày khác nếu không có triệu chứng 4T rõ rệt).</div><div class='alert alert-moderate'><strong>[MODERATE] BMI_ASIA_OBESITY</strong>: BMI = 25.6 kg/m2 thuộc ngưỡng Béo phì chuẩn Châu Á (&gt;= 25.0 kg/m2), tăng mạnh đề kháng insulin.</div><div class='alert alert-critical'><strong>[CRITICAL] EGFR_LT30_METFORMIN_CONTRAINDICATION</strong>: eGFR = 28 mL/phút (&lt; 30): CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI Metformin do nguy cơ nhiễm toan lactic; cân nhắc DPP-4i chỉnh liều / Linagliptin hoặc Insulin.</div>
+              <h5>Triples suy luận nổi bật:</h5>
+              <ul><li><code>(Độ lọc cầu thận ước tính (eGFR)) -[:MONITORS]-> (Bệnh thận đái tháo đường / Suy thận mạn)</code>: Đánh giá chức năng thận định kỳ để chỉnh liều thuốc</li><li><code>(Đái tháo đường típ 2) -[:DIAGNOSED_BY]-> (Chỉ số HbA1c)</code>: HbA1c &gt;= 6.5% (mục tiêu điều trị chung &lt; 7.0%)</li><li><code>(Tiền đái tháo đường (IFG / IGT)) -[:DIAGNOSED_BY]-> (Chỉ số HbA1c)</code>: HbA1c tiền ĐTĐ 5.7% - 6.4%</li><li><code>(Metformin) -[:CONTRAINDICATED_IN]-> (Suy thận nặng (eGFR &lt; 30 mL/phút/1,73m2))</code>: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI khi eGFR &lt; 30 mL/phút/1,73m2</li></ul>
+              <h5>Cypher Query thực thi:</h5>
+              <pre>MATCH (d:Drug {id:&#x27;DRG_METFORMIN&#x27;})-[r1:CONTRAINDICATED_IN]-&gt;(c:Condition {id:&#x27;CND_EGFR_LT30&#x27;}), (d)-[r2:SUBSTITUTE_WHEN]-&gt;(alt:Drug) RETURN d.name, r1.note, alt.name, r2.note;
+MATCH p=(e:Entity)-[r*1..2]-(n) WHERE e.id IN [&#x27;BIO_EGFR&#x27;, &#x27;BIO_HBA1C&#x27;, &#x27;DRG_METFORMIN&#x27;, &#x27;BIO_BMI_ASIA&#x27;, &#x27;CND_EGFR_LT30&#x27;, &#x27;DIS_T2D&#x27;, &#x27;RISK_OVERWEIGHT&#x27;, &#x27;CMP_NEPHROPATHY&#x27;, &#x27;CMP_LACTIC_ACID&#x27;, &#x27;DRG_DPP4I&#x27;, &#x27;DRG_SGLT2I&#x27;] AND NOT n:Chunk AND NOT n:Source RETURN p LIMIT 60;</pre>
+            </div>
+            <div class="subpanel">
+              <h4>Chiều 2: Kb_diabet &#8594; RAG (RRF Hybrid)</h4>
+              <p><strong>Mở rộng từ khóa đồ thị:</strong> 12 cụm khái niệm & từ đồng nghĩa y khoa</p>
+              <h5>Top 3 Bằng chứng truy xuất (Web + PDF):</h5>
+              <ol><li><span class='badge badge-pdf'>PDF</span> <strong>3.1. Metformin và phân tầng theo độ lọc cầu thận ước tính (eGFR)</strong> (<code>RRF=0.2864</code>, <code>KB-Link=5.2</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3</code></small></li><li><span class='badge badge-pdf'>PDF</span> <strong>1.2. Tiêu chuẩn Tiền đái tháo đường (Prediabetes) và Phân loại BMI Châu Á</strong> (<code>RRF=0.2625</code>, <code>KB-Link=4.0</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 1</code></small></li><li><span class='badge badge-pdf'>PDF</span> <strong>3.2. Nhóm SGLT2, Sulfonylurea, Pioglitazone và Liệu pháp Insulin</strong> (<code>RRF=0.2244</code>, <code>KB-Link=3.2</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3</code></small></li></ol>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card case-card">
+          <div class="case-head">
+            <span class="case-num">Kịch bản 3</span>
+            <h3>Cấp cứu Hạ đường huyết theo Quy tắc 15-15 (Web Long Châu + PDF Trang 4)</h3>
+            <span class="timing">3.53 ms</span>
+          </div>
+          <p class="query-box"><strong>Câu hỏi:</strong> Bệnh nhân dùng Gliclazide bỏ bữa sáng, xuất hiện run tay vã mồ hôi lạnh, đường huyết còn 56 mg/dL nhưng còn tỉnh thì cấp cứu thế nào?<br>
+          <small><strong>Hồ sơ bệnh nhân:</strong> <code>{&quot;medications&quot;: [&quot;Gliclazide&quot;]}</code></small></p>
+          <div class="two-col">
+            <div class="subpanel">
+              <h4>Chiều 1: RAG &#8594; Kb_diabet</h4>
+              <p><strong>Seed Entities:</strong> <code>SYM_HYPO, RISK_SKIP_MEAL, INT_RULE_15_15, DRG_SU, INT_ICU_115</code></p>
+              <div class='alert alert-info'>Suy luận thuần trên đồ thị tri thức & ngữ nghĩa RAG.</div>
+              <h5>Triples suy luận nổi bật:</h5>
+              <ul><li><code>(Hạ đường huyết (&lt; 70 mg/dL; nặng &lt; 54 mg/dL)) -[:HAS_SYMPTOM]-> (Run tay chân, vã mồ hôi lạnh, tim đập nhanh, đói cồn cào)</code>: Run tay, vã mồ hôi lạnh, tim đập nhanh</li><li><code>(Hạ đường huyết (&lt; 70 mg/dL; nặng &lt; 54 mg/dL)) -[:HAS_RISK_FACTOR]-> (Bỏ bữa, uống rượu lúc đói hoặc dùng quá liều Sulfonylurea/Insulin)</code>: Bỏ bữa, uống rượu lúc đói, quá liều thuốc</li><li><code>(Nhóm Sulfonylurea (Gliclazide, Glimepiride)) -[:INTERACTS_WITH]-> (Bỏ bữa, uống rượu lúc đói hoặc dùng quá liều Sulfonylurea/Insulin)</code>: Uống rượu hoặc bỏ bữa sau khi dùng Sulfonylurea/Insulin gây hạ đường huyết sâu</li><li><code>(Hạ đường huyết (&lt; 70 mg/dL; nặng &lt; 54 mg/dL)) -[:MANAGED_BY]-> (Quy tắc cấp cứu 15-15 (Hạ đường huyết khi còn tỉnh))</code>: Khi người bệnh còn tỉnh: uống 15g đường nhanh -&gt; đo lại sau 15 phút</li></ul>
+              <h5>Cypher Query thực thi:</h5>
+              <pre>MATCH p=(e:Entity)-[r*1..2]-(n) WHERE e.id IN [&#x27;SYM_HYPO&#x27;, &#x27;RISK_SKIP_MEAL&#x27;, &#x27;INT_RULE_15_15&#x27;, &#x27;DRG_SU&#x27;, &#x27;INT_ICU_115&#x27;] AND NOT n:Chunk AND NOT n:Source RETURN p LIMIT 60;</pre>
+            </div>
+            <div class="subpanel">
+              <h4>Chiều 2: Kb_diabet &#8594; RAG (RRF Hybrid)</h4>
+              <p><strong>Mở rộng từ khóa đồ thị:</strong> 12 cụm khái niệm & từ đồng nghĩa y khoa</p>
+              <h5>Top 3 Bằng chứng truy xuất (Web + PDF):</h5>
+              <ol><li><span class='badge badge-pdf'>PDF</span> <strong>4.1. Phác đồ cấp cứu Hạ đường huyết (Hypoglycemia) theo Quy tắc 15-15</strong> (<code>RRF=0.2822</code>, <code>KB-Link=4.1</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 4</code></small></li><li><span class='badge badge-web'>WEB</span> <strong>Xử trí hạ đường huyết cấp tính theo Quy tắc 15-15</strong> (<code>RRF=0.2590</code>, <code>KB-Link=3.5</code>)<br><small>Nguồn: <code>https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html</code></small></li><li><span class='badge badge-pdf'>PDF</span> <strong>4.2. Cấp cứu Nhiễm toan Ceton (DKA) và Hội chứng Tăng áp lực thẩm thấu (HHS)</strong> (<code>RRF=0.2291</code>, <code>KB-Link=3.3</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 4</code></small></li></ol>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card case-card">
+          <div class="case-head">
+            <span class="case-num">Kịch bản 4</span>
+            <h3>Nguy cơ Euglycemic DKA với SGLT2i khi Phẫu thuật &amp; Suy tim với Pioglitazone</h3>
+            <span class="timing">3.35 ms</span>
+          </div>
+          <p class="query-box"><strong>Câu hỏi:</strong> Bệnh nhân dùng Empagliflozin chuẩn bị phẫu thuật lớn và có suy tim độ III cần lưu ý ngừng thuốc hay tránh Pioglitazone như thế nào?<br>
+          <small><strong>Hồ sơ bệnh nhân:</strong> <code>{&quot;heart_failure&quot;: true, &quot;acute_illness_or_surgery&quot;: true, &quot;medications&quot;: [&quot;Empagliflozin&quot;, &quot;Pioglitazone&quot;]}</code></small></p>
+          <div class="two-col">
+            <div class="subpanel">
+              <h4>Chiều 1: RAG &#8594; Kb_diabet</h4>
+              <p><strong>Seed Entities:</strong> <code>CND_HF_III_IV, CND_SURGERY_ACUTE, DRG_SGLT2I, DRG_PIO, CMP_CVD, DRG_METFORMIN, CMP_DKA_HHS</code></p>
+              <div class='alert alert-critical'><strong>[CRITICAL] HF_PIOGLITAZONE_CONTRAINDICATION</strong>: Suy tim độ III-IV: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI Pioglitazone (TZD) do gây giữ nước; ưu tiên SGLT2i.</div><div class='alert alert-high'><strong>[HIGH] PERIOPERATIVE_HOLD_SGLT2_METFORMIN</strong>: Phẫu thuật/mất nước/bệnh cấp tính: Ngừng tạm thời SGLT2i (tránh euglycemic DKA) và Metformin.</div>
+              <h5>Triples suy luận nổi bật:</h5>
+              <ul><li><code>(Pioglitazone (Nhóm TZD)) -[:CONTRAINDICATED_IN]-> (Suy tim nặng (NYHA độ III - IV))</code>: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI ở người suy tim độ III-IV do giữ nước</li><li><code>(Metformin) -[:CONTRAINDICATED_IN]-> (Phẫu thuật, mất nước nặng hoặc nhiễm trùng cấp tính)</code>: Ngừng tạm khi phẫu thuật lớn / mất nước nặng</li><li><code>(Nhóm ức chế SGLT2 (Empagliflozin, Dapagliflozin)) -[:CONTRAINDICATED_IN]-> (Phẫu thuật, mất nước nặng hoặc nhiễm trùng cấp tính)</code>: Ngừng tạm thời khi phẫu thuật, mất nước nặng hoặc bệnh cấp tính</li><li><code>(Nhóm ức chế SGLT2 (Empagliflozin, Dapagliflozin)) -[:MAY_CAUSE]-> (Nhiễm toan Ceton (DKA) &amp; Tăng áp lực thẩm thấu (HHS))</code>: Nguy cơ hiếm gặp euglycemic DKA (nhiễm toan ceton đường huyết bình thường)</li></ul>
+              <h5>Cypher Query thực thi:</h5>
+              <pre>MATCH (d:Drug {id:&#x27;DRG_PIO&#x27;})-[r:CONTRAINDICATED_IN]-&gt;(c:Condition {id:&#x27;CND_HF_III_IV&#x27;}) OPTIONAL MATCH (d)-[s:SUBSTITUTE_WHEN]-&gt;(alt:Drug) RETURN d.name, r.note, alt.name;
+MATCH p=(e:Entity)-[r*1..2]-(n) WHERE e.id IN [&#x27;CND_HF_III_IV&#x27;, &#x27;CND_SURGERY_ACUTE&#x27;, &#x27;DRG_SGLT2I&#x27;, &#x27;DRG_PIO&#x27;, &#x27;CMP_CVD&#x27;, &#x27;DRG_METFORMIN&#x27;, &#x27;CMP_DKA_HHS&#x27;] AND NOT n:Chunk AND NOT n:Source RETURN p LIMIT 60;</pre>
+            </div>
+            <div class="subpanel">
+              <h4>Chiều 2: Kb_diabet &#8594; RAG (RRF Hybrid)</h4>
+              <p><strong>Mở rộng từ khóa đồ thị:</strong> 12 cụm khái niệm & từ đồng nghĩa y khoa</p>
+              <h5>Top 3 Bằng chứng truy xuất (Web + PDF):</h5>
+              <ol><li><span class='badge badge-pdf'>PDF</span> <strong>3.2. Nhóm SGLT2, Sulfonylurea, Pioglitazone và Liệu pháp Insulin</strong> (<code>RRF=0.2864</code>, <code>KB-Link=5.2</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3</code></small></li><li><span class='badge badge-pdf'>PDF</span> <strong>3.1. Metformin và phân tầng theo độ lọc cầu thận ước tính (eGFR)</strong> (<code>RRF=0.2395</code>, <code>KB-Link=1.6</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 3</code></small></li><li><span class='badge badge-pdf'>PDF</span> <strong>2.2. Cá thể hóa mục tiêu HbA1c và kiểm soát yếu tố nguy cơ tim mạch đồng mắc</strong> (<code>RRF=0.2175</code>, <code>KB-Link=2.4</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 2</code></small></li></ol>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card case-card">
+          <div class="case-head">
+            <span class="case-num">Kịch bản 5</span>
+            <h3>Phác đồ Sàng lọc Biến chứng Mắt-Thận-Bàn chân &amp; Dinh dưỡng BYT (WHO + Vinmec + PDF Trang 5)</h3>
+            <span class="timing">3.31 ms</span>
+          </div>
+          <p class="query-box"><strong>Câu hỏi:</strong> Người mắc đái tháo đường típ 2 cần lịch khám soi đáy mắt, xét nghiệm uACR, chăm sóc bàn chân monofilament và chế độ ăn chuẩn BYT như thế nào?<br>
+          <small><strong>Hồ sơ bệnh nhân:</strong> <code>{}</code></small></p>
+          <div class="two-col">
+            <div class="subpanel">
+              <h4>Chiều 1: RAG &#8594; Kb_diabet</h4>
+              <p><strong>Seed Entities:</strong> <code>INT_SCREEN_EYE_KIDNEY, DIS_T2D, CMP_NEUROPATHY_FOOT, CMP_RETINOPATHY, DIS_T1D</code></p>
+              <div class='alert alert-info'>Suy luận thuần trên đồ thị tri thức & ngữ nghĩa RAG.</div>
+              <h5>Triples suy luận nổi bật:</h5>
+              <ul><li><code>(Bệnh võng mạc đái tháo đường (mù lòa)) -[:PREVENTED_BY]-> (Sàng lọc biến chứng mắt, uACR/eGFR &amp; chăm sóc bàn chân)</code>: Soi đáy mắt giãn đồng tử tối thiểu 1 lần/năm</li><li><code>(Bệnh thận đái tháo đường / Suy thận mạn) -[:PREVENTED_BY]-> (Sàng lọc biến chứng mắt, uACR/eGFR &amp; chăm sóc bàn chân)</code>: Đo uACR và eGFR hàng năm; ưu tiên kiểm soát HA &lt; 130/80 mmHg</li><li><code>(Bệnh thần kinh ngoại biên &amp; Loét bàn chân) -[:PREVENTED_BY]-> (Sàng lọc biến chứng mắt, uACR/eGFR &amp; chăm sóc bàn chân)</code>: Khám sợi monofilament 10g/năm, kiểm tra bàn chân mỗi ngày, không đi chân trần</li><li><code>(Đái tháo đường típ 2) -[:DIAGNOSED_BY]-> (Glucose huyết tương lúc đói (FPG))</code>: FPG &gt;= 126 mg/dL (&gt;= 7.0 mmol/L)</li></ul>
+              <h5>Cypher Query thực thi:</h5>
+              <pre>MATCH p=(e:Entity)-[r*1..2]-(n) WHERE e.id IN [&#x27;INT_SCREEN_EYE_KIDNEY&#x27;, &#x27;DIS_T2D&#x27;, &#x27;CMP_NEUROPATHY_FOOT&#x27;, &#x27;CMP_RETINOPATHY&#x27;, &#x27;DIS_T1D&#x27;] AND NOT n:Chunk AND NOT n:Source RETURN p LIMIT 60;</pre>
+            </div>
+            <div class="subpanel">
+              <h4>Chiều 2: Kb_diabet &#8594; RAG (RRF Hybrid)</h4>
+              <p><strong>Mở rộng từ khóa đồ thị:</strong> 12 cụm khái niệm & từ đồng nghĩa y khoa</p>
+              <h5>Top 3 Bằng chứng truy xuất (Web + PDF):</h5>
+              <ol><li><span class='badge badge-pdf'>PDF</span> <strong>5.1. Lịch sàng lọc biến chứng mạch máu nhỏ - mạch máu lớn và chăm sóc bàn chân</strong> (<code>RRF=0.2864</code>, <code>KB-Link=5.0</code>)<br><small>Nguồn: <code>Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf - Trang 5</code></small></li><li><span class='badge badge-web'>WEB</span> <strong>Biến chứng cấp tính và mạn tính theo hướng dẫn Vinmec</strong> (<code>RRF=0.2437</code>, <code>KB-Link=2.5</code>)<br><small>Nguồn: <code>https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042</code></small></li><li><span class='badge badge-web'>WEB</span> <strong>Dịch tễ học toàn cầu và tác động tăng đường huyết (WHO Fact Sheet)</strong> (<code>RRF=0.2397</code>, <code>KB-Link=3.0</code>)<br><small>Nguồn: <code>https://www.who.int/news-room/fact-sheets/detail/diabetes</code></small></li></ol>
+            </div>
+          </div>
+        </div>
+        
+</div>
+</body>
+</html>

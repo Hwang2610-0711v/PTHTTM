@@ -1,0 +1,1318 @@
+{
+  "sources": [
+    {
+      "source_id": "WEB_WHO_2024",
+      "source_type": "WEB",
+      "publisher": "World Health Organization (WHO)",
+      "title": "Diabetes Fact Sheet & Diagnostic Criteria",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+      "language": "en/vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "WEB_CDC_2025",
+      "source_type": "WEB",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "title": "Diabetes Testing: A1C, Fasting Blood Sugar & OGTT",
+      "url": "https://www.cdc.gov/diabetes/diabetes-testing/index.html",
+      "language": "en/vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "WEB_ADA_2025",
+      "source_type": "WEB",
+      "publisher": "American Diabetes Association (ADA)",
+      "title": "Diagnosis of Diabetes & Prediabetes Criteria",
+      "url": "https://diabetes.org/about-diabetes/diagnosis",
+      "language": "en/vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "WEB_VINMEC_OVERVIEW",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+      "title": "Tiểu đường tuýp 2: Nguyên nhân, triệu chứng, chẩn đoán và điều trị",
+      "url": "https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042",
+      "language": "vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "WEB_VINMEC_REGIMEN",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+      "title": "Phác đồ điều trị tiểu đường type 2",
+      "url": "https://www.vinmec.com/vie/bai-viet/phac-do-dieu-tri-tieu-duong-type-2-vi",
+      "language": "vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "WEB_LONGCHAU_DRUGS",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Nhà thuốc Long Châu",
+      "title": "10 biểu hiện và cách xử lý hạ đường huyết kịp thời + Hướng dẫn dùng thuốc tiểu đường",
+      "url": "https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html",
+      "language": "vi",
+      "ingest_mode": "verified_snapshot"
+    },
+    {
+      "source_id": "PDF_BYT_5481_ADA",
+      "source_type": "PDF",
+      "publisher": "Bộ Y tế VN (QĐ 5481/QĐ-BYT) & ADA Standards of Care",
+      "title": "Tài liệu Dữ liệu Y khoa Chuẩn hóa Đái tháo đường Típ 2 (5 trang)",
+      "url": "file:///Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf",
+      "pdf_file": "Tai_lieu_Lam_sang_Dai_thao_duong_BYT_5481_ADA.pdf",
+      "page_count": 5,
+      "extractor_backend": "pure_python_cmap_parser",
+      "language": "vi",
+      "ingest_mode": "pdf_reader_parsed"
+    }
+  ],
+  "entities": [
+    {
+      "id": "DIS_T2D",
+      "label": "Disease",
+      "name": "Đái tháo đường típ 2",
+      "summary": "Rối loạn chuyển hóa mạn tính đặc trưng bởi tăng đường huyết do kháng insulin và/hoặc giảm tiết insulin.",
+      "keywords": [
+        "đái tháo đường típ 2",
+        "típ 2",
+        "type 2",
+        "t2d",
+        "kháng insulin",
+        "dai thao duong"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "DIS_PREDIAB",
+      "label": "Disease",
+      "name": "Tiền đái tháo đường (IFG / IGT)",
+      "summary": "Giai đoạn trung gian khi FPG 100-125 mg/dL, OGTT 2h 140-199 mg/dL hoặc HbA1c 5.7-6.4%.",
+      "keywords": [
+        "tiền đái tháo đường",
+        "prediabetes",
+        "ifg",
+        "igt",
+        "rối loạn đường huyết lúc đói",
+        "rối loạn dung nạp glucose"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "DIS_T1D",
+      "label": "Disease",
+      "name": "Đái tháo đường típ 1",
+      "summary": "Phá hủy tế bào beta tụy gây thiếu hụt insulin tuyệt đối, bắt buộc điều trị bằng insulin ngoại sinh.",
+      "keywords": [
+        "đái tháo đường típ 1",
+        "type 1",
+        "t1d",
+        "típ 1"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_ADA_2025",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DIS_GDM",
+      "label": "Disease",
+      "name": "Đái tháo đường thai kỳ",
+      "summary": "Tăng đường huyết phát hiện lần đầu trong thai kỳ, cần theo dõi và ưu tiên kiểm soát bằng tiết thực/insulin.",
+      "keywords": [
+        "đái tháo đường thai kỳ",
+        "thai kỳ",
+        "mang thai",
+        "gestational"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "BIO_FPG",
+      "label": "Biomarker",
+      "name": "Glucose huyết tương lúc đói (FPG)",
+      "summary": "Nhịn ăn >= 8 giờ: Bình thường < 100 mg/dL; Tiền ĐTĐ 100-125 mg/dL; Chẩn đoán ĐTĐ >= 126 mg/dL (>= 7.0 mmol/L); Mục tiêu điều trị 80-130 mg/dL.",
+      "keywords": [
+        "fpg",
+        "lúc đói",
+        "nhịn ăn",
+        "126 mg/dl",
+        "7.0 mmol/l",
+        "80 - 130",
+        "100 đến 125"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "PDF_P1",
+        "PDF_P2"
+      ]
+    },
+    {
+      "id": "BIO_HBA1C",
+      "label": "Biomarker",
+      "name": "Chỉ số HbA1c",
+      "summary": "Phản ánh đường huyết trung bình 2-3 tháng: Bình thường < 5.7%; Tiền ĐTĐ 5.7-6.4%; Chẩn đoán ĐTĐ >= 6.5%; Mục tiêu chung < 7.0% (< 6.5% chặt chẽ; 7.5-8.0% nới lỏng).",
+      "keywords": [
+        "hba1c",
+        "a1c",
+        "6.5%",
+        "5.7%",
+        "7.0%",
+        "ngsp",
+        "cá thể hóa"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P1",
+        "PDF_P2"
+      ]
+    },
+    {
+      "id": "BIO_OGTT",
+      "label": "Biomarker",
+      "name": "Nghiệm pháp dung nạp Glucose 2 giờ (OGTT 75g)",
+      "summary": "Đo sau uống 75g glucose 2 giờ: Tiền ĐTĐ (IGT) 140-199 mg/dL; Chẩn đoán ĐTĐ >= 200 mg/dL (>= 11.1 mmol/L).",
+      "keywords": [
+        "ogtt",
+        "75g",
+        "dung nạp glucose",
+        "sau ăn 2 giờ",
+        "200 mg/dl",
+        "140 đến 199"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "BIO_RPG",
+      "label": "Biomarker",
+      "name": "Glucose huyết tương bất kỳ (Random PG)",
+      "summary": "Đo bất kỳ thời điểm trong ngày: >= 200 mg/dL (11.1 mmol/L) kèm triệu chứng 4T giúp chẩn đoán xác định ngay.",
+      "keywords": [
+        "bất kỳ",
+        "random",
+        "triệu chứng kinh điển",
+        "11.1 mmol/l"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_ADA_2025",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "BIO_EGFR",
+      "label": "Biomarker",
+      "name": "Độ lọc cầu thận ước tính (eGFR)",
+      "summary": "Thước đo chức năng thận định hướng dùng thuốc: >= 60 dùng chuẩn; 45-59 theo dõi 3-6 tháng; 30-44 giảm 50% Metformin; < 30 chống chỉ định tuyệt đối Metformin.",
+      "keywords": [
+        "egfr",
+        "lọc cầu thận",
+        "chức năng thận",
+        "mức lọc cầu thận",
+        "ml/phút"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "BIO_BMI_ASIA",
+      "label": "Biomarker",
+      "name": "Chỉ số khối cơ thể BMI chuẩn Châu Á",
+      "summary": "Theo WHO WPRO / QĐ 5481: Bình thường 18.5-22.9 kg/m2; Thừa cân 23.0-24.9 kg/m2; Béo phì độ 1: 25.0-29.9; Béo phì độ 2: >= 30.0 kg/m2.",
+      "keywords": [
+        "bmi",
+        "châu á",
+        "thừa cân",
+        "béo phì",
+        "23.0",
+        "25.0",
+        "cân nặng"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "BIO_UACR",
+      "label": "Biomarker",
+      "name": "Tỷ lệ Albumin/Creatinine niệu (uACR)",
+      "summary": "Chỉ dấu phát hiện sớm bệnh thận đái tháo đường, khuyến cáo xét nghiệm tối thiểu 1 lần mỗi năm.",
+      "keywords": [
+        "uacr",
+        "albumin/creatinine",
+        "đạm niệu",
+        "albumin niệu"
+      ],
+      "sources": [
+        "PDF_P5",
+        "WEB_VINMEC_OVERVIEW"
+      ]
+    },
+    {
+      "id": "SYM_4T",
+      "label": "Symptom",
+      "name": "Hội chứng 4T (ăn nhiều, uống nhiều, tiểu nhiều, sụt cân)",
+      "summary": "Bộ bốn triệu chứng kinh điển khi đường huyết tăng cao vượt ngưỡng tái hấp thu thận.",
+      "keywords": [
+        "ăn nhiều",
+        "uống nhiều",
+        "tiểu nhiều",
+        "sụt cân",
+        "khát nước",
+        "4t"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "SYM_BLUR_FATIGUE",
+      "label": "Symptom",
+      "name": "Mệt mỏi kéo dài, nhìn mờ, chậm lành vết thương",
+      "summary": "Triệu chứng mạn tính thường gặp ở người tăng đường huyết kéo dài chưa kiểm soát.",
+      "keywords": [
+        "mệt mỏi",
+        "nhìn mờ",
+        "vết thương lâu lành",
+        "nhiễm trùng da"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW"
+      ]
+    },
+    {
+      "id": "SYM_HYPO",
+      "label": "Symptom",
+      "name": "Run tay chân, vã mồ hôi lạnh, tim đập nhanh, đói cồn cào",
+      "summary": "Dấu hiệu báo động hạ đường huyết (< 70 mg/dL), diễn tiến nặng có thể nhìn mờ, nói lắp, co giật hoặc hôn mê.",
+      "keywords": [
+        "run tay",
+        "vã mồ hôi",
+        "mồ hôi lạnh",
+        "tim đập nhanh",
+        "đói cồn cào",
+        "chóng mặt",
+        "lơ mơ",
+        "hôn mê"
+      ],
+      "sources": [
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "SYM_DKA",
+      "label": "Symptom",
+      "name": "Buồn nôn, nôn mửa, đau bụng, thở Kussmaul, hơi thở mùi ceton",
+      "summary": "Dấu hiệu cấp cứu điển hình của Nhiễm toan ceton do đái tháo đường (DKA).",
+      "keywords": [
+        "buồn nôn",
+        "nôn mửa",
+        "đau bụng",
+        "táo chín",
+        "mùi ceton",
+        "kussmaul",
+        "thở nhanh sâu"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "SYM_ASYMPTOMATIC",
+      "label": "Symptom",
+      "name": "Diễn biến âm thầm không triệu chứng rõ",
+      "summary": "Đái tháo đường típ 2 và tiền ĐTĐ thường không biểu hiện triệu chứng nhiều năm cho tới khi có biến chứng.",
+      "keywords": [
+        "âm thầm",
+        "không triệu chứng",
+        "không rõ rệt"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "WEB_VINMEC_OVERVIEW"
+      ]
+    },
+    {
+      "id": "RISK_AGE_45",
+      "label": "RiskFactor",
+      "name": "Tuổi >= 45 (hoặc >= 35 kèm yếu tố nguy cơ)",
+      "summary": "Ngưỡng tuổi khuyến cáo tầm soát định kỳ đường huyết lúc đói và HbA1c.",
+      "keywords": [
+        "45 tuổi",
+        "35 tuổi",
+        "người cao tuổi",
+        "tầm soát định kỳ"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "RISK_OVERWEIGHT",
+      "label": "RiskFactor",
+      "name": "Thừa cân, béo phì & tích mỡ nội tạng",
+      "summary": "Yếu tố nguy cơ hàng đầu gây đề kháng insulin và đái tháo đường típ 2.",
+      "keywords": [
+        "thừa cân",
+        "béo phì",
+        "béo bụng",
+        "kháng insulin"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P1"
+      ]
+    },
+    {
+      "id": "RISK_SEDENTARY",
+      "label": "RiskFactor",
+      "name": "Lối sống ít vận động & ăn nhiều đường tinh luyện",
+      "summary": "Thiếu hoạt động thể lực dưới 150 phút/tuần và tiêu thụ carbohydrate GI cao làm tăng nguy cơ ĐTĐ típ 2.",
+      "keywords": [
+        "ít vận động",
+        "lối sống tĩnh tại",
+        "gạo trắng",
+        "đường đơn"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "RISK_FAMILY_HTN",
+      "label": "RiskFactor",
+      "name": "Tiền sử gia đình ĐTĐ, Tăng huyết áp hoặc Rối loạn lipid",
+      "summary": "Yếu tố di truyền và hội chứng chuyển hóa làm cộng hưởng nguy cơ mắc bệnh và biến chứng tim mạch.",
+      "keywords": [
+        "gia đình",
+        "tăng huyết áp",
+        "rối loạn lipid",
+        "huyết áp",
+        "ldl"
+      ],
+      "sources": [
+        "WEB_CDC_2025",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P1",
+        "PDF_P2"
+      ]
+    },
+    {
+      "id": "RISK_SKIP_MEAL",
+      "label": "RiskFactor",
+      "name": "Bỏ bữa, uống rượu lúc đói hoặc dùng quá liều Sulfonylurea/Insulin",
+      "summary": "Nguyên nhân phổ biến gây tụt đường huyết cấp tính ở người đang điều trị thuốc hạ đường huyết.",
+      "keywords": [
+        "bỏ bữa",
+        "uống rượu",
+        "gắng sức quá mức",
+        "cộng dồn liều",
+        "quá liều"
+      ],
+      "sources": [
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P3",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "CMP_RETINOPATHY",
+      "label": "Complication",
+      "name": "Bệnh võng mạc đái tháo đường (mù lòa)",
+      "summary": "Biến chứng vi mạch ở đáy mắt, nguyên nhân hàng đầu gây giảm thị lực và mù lòa nếu không soi đáy mắt hàng năm.",
+      "keywords": [
+        "võng mạc",
+        "mù lòa",
+        "đáy mắt",
+        "tổn thương mắt"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "CMP_NEPHROPATHY",
+      "label": "Complication",
+      "name": "Bệnh thận đái tháo đường / Suy thận mạn",
+      "summary": "Tổn thương cầu thận gây tiểu đạm (uACR tăng) và giảm eGFR tiến triển đến suy thận giai đoạn cuối.",
+      "keywords": [
+        "bệnh thận",
+        "suy thận",
+        "lọc máu",
+        "cầu thận"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P3",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "CMP_NEUROPATHY_FOOT",
+      "label": "Complication",
+      "name": "Bệnh thần kinh ngoại biên & Loét bàn chân",
+      "summary": "Giảm cảm giác đầu chi làm người bệnh dễ chấn thương, nhiễm trùng và cắt cụt chi nếu không chăm sóc chân.",
+      "keywords": [
+        "thần kinh ngoại biên",
+        "bàn chân",
+        "loét chân",
+        "cắt cụt chi",
+        "monofilament"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "CMP_CVD",
+      "label": "Complication",
+      "name": "Bệnh tim mạch xơ vữa, Nhồi máu cơ tim & Đột quỵ",
+      "summary": "Biến chứng mạch máu lớn gây tử vong hàng đầu ở người bệnh đái tháo đường.",
+      "keywords": [
+        "tim mạch",
+        "nhồi máu cơ tim",
+        "đột quỵ",
+        "xơ vữa",
+        "suy tim"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_OVERVIEW",
+        "PDF_P2",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "CMP_LACTIC_ACID",
+      "label": "Complication",
+      "name": "Nhiễm toan lactic do tích tụ Metformin",
+      "summary": "Biến chứng chuyển hóa hiếm gặp nhưng tỷ lệ tử vong cao khi dùng Metformin ở bệnh nhân eGFR < 30 mL/phút.",
+      "keywords": [
+        "toan lactic",
+        "nhiễm toan lactic",
+        "lactic acidosis"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "CMP_HYPOGLYCEMIA",
+      "label": "Complication",
+      "name": "Hạ đường huyết (< 70 mg/dL; nặng < 54 mg/dL)",
+      "summary": "Biến chứng cấp tính có thể gây tổn thương não, co giật, hôn mê nếu không xử trí kịp theo Quy tắc 15-15.",
+      "keywords": [
+        "hạ đường huyết",
+        "tụt đường huyết",
+        "hypoglycemia",
+        "< 70 mg/dl",
+        "< 54 mg/dl"
+      ],
+      "sources": [
+        "WEB_LONGCHAU_DRUGS",
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "CMP_DKA_HHS",
+      "label": "Complication",
+      "name": "Nhiễm toan Ceton (DKA) & Tăng áp lực thẩm thấu (HHS)",
+      "summary": "Cấp cứu nội khoa tối khẩn; lưu ý euglycemic DKA hiếm gặp khi dùng SGLT2i lúc phẫu thuật hoặc nhịn đói kéo dài.",
+      "keywords": [
+        "nhiễm toan ceton",
+        "dka",
+        "hhs",
+        "euglycemic dka",
+        "áp lực thẩm thấu"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "DRG_METFORMIN",
+      "label": "Drug",
+      "name": "Metformin",
+      "summary": "Thuốc uống đầu tay giúp giảm tân tạo glucose tại gan, ít gây hạ đường huyết; uống sau ăn; CCĐ tuyệt đối khi eGFR < 30.",
+      "keywords": [
+        "metformin",
+        "glucophage",
+        "viên er",
+        "phóng thích kéo dài"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DRG_SGLT2I",
+      "label": "Drug",
+      "name": "Nhóm ức chế SGLT2 (Empagliflozin, Dapagliflozin)",
+      "summary": "Thải glucose qua thận, uống buổi sáng; bảo vệ tim mạch và làm chậm suy thận mạn; ngừng tạm khi phẫu thuật/mất nước.",
+      "keywords": [
+        "sglt2",
+        "empagliflozin",
+        "dapagliflozin",
+        "jardiance",
+        "forxiga"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "DRG_SU",
+      "label": "Drug",
+      "name": "Nhóm Sulfonylurea (Gliclazide, Glimepiride)",
+      "summary": "Kích thích tế bào beta tiết insulin; viên thường uống trước ăn 15-30 phút, dạng MR uống bữa sáng; nguy cơ hạ đường huyết.",
+      "keywords": [
+        "sulfonylurea",
+        "gliclazide",
+        "glimepiride",
+        "diamicron"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_REGIMEN",
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DRG_DPP4I",
+      "label": "Drug",
+      "name": "Nhóm ức chế DPP-4 (Sitagliptin, Linagliptin)",
+      "summary": "Tăng hormon incretin nội sinh phụ thuộc glucose, an toàn ít hạ đường huyết, cân nhắc thay thế khi suy thận hoặc suy tim.",
+      "keywords": [
+        "dpp-4",
+        "dpp4",
+        "sitagliptin",
+        "linagliptin",
+        "januvia"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DRG_GLP1RA",
+      "label": "Drug",
+      "name": "Nhóm đồng vận thụ thể GLP-1 (Liraglutide, Semaglutide)",
+      "summary": "Kiểm soát đường huyết mạnh, hỗ trợ giảm cân rõ rệt và bảo vệ tim mạch xơ vữa / thận.",
+      "keywords": [
+        "glp-1",
+        "glp1",
+        "liraglutide",
+        "semaglutide"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DRG_PIO",
+      "label": "Drug",
+      "name": "Pioglitazone (Nhóm TZD)",
+      "summary": "Tăng nhạy cảm insulin ngoại vi nhưng gây giữ nước và tăng cân; chống chỉ định tuyệt đối ở suy tim độ III-IV.",
+      "keywords": [
+        "pioglitazone",
+        "tzd"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "DRG_INSULIN",
+      "label": "Drug",
+      "name": "Insulin ngoại sinh",
+      "summary": "Bắt buộc cho ĐTĐ típ 1, DKA/HHS, thai kỳ không đạt mục tiêu tiết thực hoặc ĐTĐ típ 2 suy kiệt beta; tránh cộng dồn liều IOB < 180 phút.",
+      "keywords": [
+        "insulin",
+        "iob",
+        "tiêm insulin",
+        "cộng dồn liều"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_VINMEC_REGIMEN",
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P3",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "CND_EGFR_LT30",
+      "label": "Condition",
+      "name": "Suy thận nặng (eGFR < 30 mL/phút/1,73m2)",
+      "summary": "Ngưỡng chống chỉ định tuyệt đối Metformin và thận trọng chỉnh liều nhiều thuốc thải qua thận.",
+      "keywords": [
+        "egfr < 30",
+        "suy thận nặng",
+        "giai đoạn 4",
+        "giai đoạn 5",
+        "chống chỉ định tuyệt đối metformin"
+      ],
+      "sources": [
+        "WEB_VINMEC_REGIMEN",
+        "PDF_P3"
+      ]
+    },
+    {
+      "id": "CND_EGFR_30_44",
+      "label": "Condition",
+      "name": "Suy thận trung bình-nặng (eGFR 30 - 44 mL/phút/1,73m2)",
+      "summary": "Phải giảm 50% liều tối đa Metformin, không khởi trị mới và xét nghiệm eGFR mỗi 3 tháng.",
+      "keywords": [
+        "egfr 30 - 44",
+        "30 - 44",
+        "giảm 50% liều",
+        "không khởi trị mới"
+      ],
+      "sources": [
+        "PDF_P3",
+        "WEB_VINMEC_REGIMEN"
+      ]
+    },
+    {
+      "id": "CND_HF_III_IV",
+      "label": "Condition",
+      "name": "Suy tim nặng (NYHA độ III - IV)",
+      "summary": "Tình trạng ứ dịch nặng, chống chỉ định tuyệt đối Pioglitazone (TZD); ưu tiên SGLT2i nếu phù hợp.",
+      "keywords": [
+        "suy tim",
+        "heart failure",
+        "độ iii",
+        "nyha",
+        "giữ nước"
+      ],
+      "sources": [
+        "PDF_P3",
+        "WEB_VINMEC_REGIMEN"
+      ]
+    },
+    {
+      "id": "CND_SURGERY_ACUTE",
+      "label": "Condition",
+      "name": "Phẫu thuật, mất nước nặng hoặc nhiễm trùng cấp tính",
+      "summary": "Giai đoạn stress chuyển hóa bắt buộc ngừng tạm thời SGLT2i và Metformin để phòng euglycemic DKA / toan lactic.",
+      "keywords": [
+        "phẫu thuật",
+        "mất nước",
+        "bệnh cấp tính",
+        "nhiễm trùng cấp"
+      ],
+      "sources": [
+        "PDF_P3",
+        "WEB_VINMEC_REGIMEN"
+      ]
+    },
+    {
+      "id": "INT_RULE_15_15",
+      "label": "Intervention",
+      "name": "Quy tắc cấp cứu 15-15 (Hạ đường huyết khi còn tỉnh)",
+      "summary": "Nạp 15g đường hấp thu nhanh (nước hoa quả/nước ngọt/3-4 viên glucose/1-2 thìa mật ong), nghỉ ngơi 15 phút đo lại; sau ổn định ăn tinh bột chậm.",
+      "keywords": [
+        "15-15",
+        "quy tắc 15",
+        "15g",
+        "đường nhanh",
+        "mật ong",
+        "viên glucose",
+        "bánh mì"
+      ],
+      "sources": [
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "INT_LIFESTYLE_150",
+      "label": "Intervention",
+      "name": "Vận động >= 150 phút/tuần & Giảm >= 7% cân nặng",
+      "summary": "Nền tảng phòng ngừa tiến triển Tiền ĐTĐ và kiểm soát ĐTĐ típ 2 (30p/ngày x 5 ngày aerobic + 2-3 buổi kháng lực).",
+      "keywords": [
+        "150 phút",
+        "giảm >= 7%",
+        "vận động",
+        "thể dục",
+        "kháng lực",
+        "aerobic"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "WEB_CDC_2025",
+        "PDF_P1",
+        "PDF_P5"
+      ]
+    },
+    {
+      "id": "INT_DIET_VIETNAM",
+      "label": "Intervention",
+      "name": "Dinh dưỡng chuẩn BYT (50-60% Carb GI thấp, Muối <5g, 300-400g rau)",
+      "summary": "Ưu tiên gạo lứt, ngũ cốc nguyên hạt, ăn rau trước tinh bột để làm chậm đỉnh đường huyết sau ăn.",
+      "keywords": [
+        "dinh dưỡng",
+        "gạo lứt",
+        "rau xanh",
+        "muối",
+        "carbohydrate",
+        "ăn rau trước"
+      ],
+      "sources": [
+        "PDF_P5",
+        "WEB_WHO_2024"
+      ]
+    },
+    {
+      "id": "INT_SCREEN_EYE_KIDNEY",
+      "label": "Intervention",
+      "name": "Sàng lọc biến chứng mắt, uACR/eGFR & chăm sóc bàn chân",
+      "summary": "Soi đáy mắt, đo uACR/eGFR và khám bàn chân bằng monofilament 10g mỗi năm; không đi chân trần, không thoa kem kẽ ngón.",
+      "keywords": [
+        "soi đáy mắt",
+        "monofilament",
+        "chăm sóc bàn chân",
+        "không đi chân trần",
+        "kẽ ngón"
+      ],
+      "sources": [
+        "PDF_P5",
+        "WEB_VINMEC_OVERVIEW"
+      ]
+    },
+    {
+      "id": "INT_ICU_115",
+      "label": "Intervention",
+      "name": "Gọi cấp cứu 115 / Hồi sức ICU (Glucagon, NaCl 0.9%, Insulin IV)",
+      "summary": "Bắt buộc khi người bệnh hạ đường huyết hôn mê (cấm đổ nước vào miệng) hoặc nghi ngờ DKA / HHS.",
+      "keywords": [
+        "115",
+        "icu",
+        "glucagon",
+        "glucose ưu trương",
+        "tĩnh mạch",
+        "nacl 0.9%",
+        "sặc phổi"
+      ],
+      "sources": [
+        "WEB_LONGCHAU_DRUGS",
+        "PDF_P4"
+      ]
+    },
+    {
+      "id": "INT_BP_LIPID",
+      "label": "Intervention",
+      "name": "Kiểm soát Huyết áp (<140/90 hoặc <130/80) & LDL-C (<70/<100)",
+      "summary": "Quản lý đồng bộ huyết áp và mỡ máu giúp giảm mạnh biến cố tim mạch xơ vữa và bệnh thận.",
+      "keywords": [
+        "huyết áp",
+        "140/90",
+        "130/80",
+        "ldl",
+        "lipid",
+        "statin"
+      ],
+      "sources": [
+        "WEB_WHO_2024",
+        "PDF_P2"
+      ]
+    },
+    {
+      "id": "INT_CGM_TIR",
+      "label": "Intervention",
+      "name": "Theo dõi CGM (TIR >= 70%, TBR < 4%, %CV <= 36%)",
+      "summary": "Kiểm soát dao động đường huyết liên tục trong vùng an toàn 70-180 mg/dL giảm nguy cơ tụt đường huyết.",
+      "keywords": [
+        "cgm",
+        "tir",
+        "time in range",
+        "tbr",
+        "%cv"
+      ],
+      "sources": [
+        "PDF_P2"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "src": "DIS_PREDIAB",
+      "type": "PRECURSOR_TO",
+      "dst": "DIS_T2D",
+      "note": "Tiền ĐTĐ tiến triển thành ĐTĐ típ 2 nếu không can thiệp lối sống",
+      "source": "WEB_CDC_2025"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_FPG",
+      "note": "FPG >= 126 mg/dL (>= 7.0 mmol/L)",
+      "source": "WEB_ADA_2025"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_HBA1C",
+      "note": "HbA1c >= 6.5% (mục tiêu điều trị chung < 7.0%)",
+      "source": "WEB_ADA_2025"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_OGTT",
+      "note": "OGTT 75g sau 2h >= 200 mg/dL (>= 11.1 mmol/L)",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_RPG",
+      "note": "Đường huyết bất kỳ >= 200 mg/dL kèm triệu chứng 4T",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_PREDIAB",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_HBA1C",
+      "note": "HbA1c tiền ĐTĐ 5.7% - 6.4%",
+      "source": "WEB_CDC_2025"
+    },
+    {
+      "src": "DIS_PREDIAB",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_FPG",
+      "note": "IFG 100 - 125 mg/dL",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_PREDIAB",
+      "type": "DIAGNOSED_BY",
+      "dst": "BIO_OGTT",
+      "note": "IGT 140 - 199 mg/dL",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_4T",
+      "note": "Ăn nhiều, uống nhiều, tiểu nhiều, sụt cân",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_BLUR_FATIGUE",
+      "note": "Mệt mỏi, nhìn mờ, chậm lành vết thương",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_ASYMPTOMATIC",
+      "note": "Thường âm thầm nhiều năm đầu",
+      "source": "WEB_CDC_2025"
+    },
+    {
+      "src": "DIS_PREDIAB",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_ASYMPTOMATIC",
+      "note": "Hầu như không triệu chứng rõ, cần xét nghiệm tầm soát",
+      "source": "WEB_CDC_2025"
+    },
+    {
+      "src": "CMP_HYPOGLYCEMIA",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_HYPO",
+      "note": "Run tay, vã mồ hôi lạnh, tim đập nhanh",
+      "source": "WEB_LONGCHAU_DRUGS"
+    },
+    {
+      "src": "CMP_DKA_HHS",
+      "type": "HAS_SYMPTOM",
+      "dst": "SYM_DKA",
+      "note": "Buồn nôn, đau bụng, thở Kussmaul, hơi thở mùi ceton",
+      "source": "PDF_P4"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_RISK_FACTOR",
+      "dst": "RISK_AGE_45",
+      "note": "Tầm soát định kỳ từ >= 45 tuổi (hoặc >= 35 kèm BMI >= 23)",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_RISK_FACTOR",
+      "dst": "RISK_OVERWEIGHT",
+      "note": "BMI Châu Á >= 23.0 kg/m2 tăng mạnh kháng insulin",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_RISK_FACTOR",
+      "dst": "RISK_SEDENTARY",
+      "note": "Ít vận động dưới 150 phút/tuần",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "HAS_RISK_FACTOR",
+      "dst": "RISK_FAMILY_HTN",
+      "note": "Gia đình ĐTĐ, Tăng huyết áp, Rối loạn lipid máu",
+      "source": "WEB_VINMEC_OVERVIEW"
+    },
+    {
+      "src": "RISK_OVERWEIGHT",
+      "type": "MONITORS",
+      "dst": "BIO_BMI_ASIA",
+      "note": "Thừa cân Châu Á >= 23.0; Béo phì >= 25.0 kg/m2",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "CMP_HYPOGLYCEMIA",
+      "type": "HAS_RISK_FACTOR",
+      "dst": "RISK_SKIP_MEAL",
+      "note": "Bỏ bữa, uống rượu lúc đói, quá liều thuốc",
+      "source": "WEB_LONGCHAU_DRUGS"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_RETINOPATHY",
+      "note": "Tổn thương vi mạch đáy mắt, gây mù lòa",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_NEPHROPATHY",
+      "note": "Tổn thương cầu thận tiến triển suy thận",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_NEUROPATHY_FOOT",
+      "note": "Mất cảm giác bàn chân, nguy cơ loét và cắt cụt chi",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_CVD",
+      "note": "Tăng gấp 2-4 lần nguy cơ nhồi máu cơ tim & đột quỵ",
+      "source": "WEB_VINMEC_OVERVIEW"
+    },
+    {
+      "src": "BIO_UACR",
+      "type": "MONITORS",
+      "dst": "CMP_NEPHROPATHY",
+      "note": "Phát hiện sớm albumin niệu tối thiểu 1 lần/năm",
+      "source": "PDF_P5"
+    },
+    {
+      "src": "BIO_EGFR",
+      "type": "MONITORS",
+      "dst": "CMP_NEPHROPATHY",
+      "note": "Đánh giá chức năng thận định kỳ để chỉnh liều thuốc",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_METFORMIN",
+      "note": "Thuốc uống đầu tay (QĐ 5481/QĐ-BYT & ADA)",
+      "source": "WEB_VINMEC_REGIMEN"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_SGLT2I",
+      "note": "Ưu tiên bảo vệ tim mạch & thận mạn",
+      "source": "WEB_VINMEC_REGIMEN"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_DPP4I",
+      "note": "Ít hạ đường huyết, linh hoạt ở người suy thận",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_GLP1RA",
+      "note": "Giảm cân và bảo vệ tim mạch xơ vữa",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_SU",
+      "note": "Hạ đường huyết nhanh, giá thành thấp, cần dặn tránh bỏ bữa",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_PIO",
+      "note": "Cải thiện nhạy cảm insulin ngoại vi, thận trọng suy tim",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "DRG_INSULIN",
+      "note": "Khi thất bại thuốc uống hoặc suy kiệt tế bào beta / DKA",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_T1D",
+      "type": "TREATED_BY",
+      "dst": "DRG_INSULIN",
+      "note": "Chỉ định bắt buộc suốt đời",
+      "source": "WEB_WHO_2024"
+    },
+    {
+      "src": "DIS_GDM",
+      "type": "TREATED_BY",
+      "dst": "DRG_INSULIN",
+      "note": "Khi tiết thực không đạt mục tiêu đường huyết thai kỳ",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DIS_PREDIAB",
+      "type": "PREVENTED_BY",
+      "dst": "INT_LIFESTYLE_150",
+      "note": "Giảm >= 7% cân nặng và vận động >= 150 phút/tuần",
+      "source": "PDF_P1"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "PREVENTED_BY",
+      "dst": "INT_DIET_VIETNAM",
+      "note": "50-60% Carb GI thấp, muối < 5g/ngày, ăn rau trước tinh bột",
+      "source": "PDF_P5"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "INT_BP_LIPID",
+      "note": "Huyết áp < 140/90 (< 130/80 nếu nguy cơ cao), LDL < 70-100 mg/dL",
+      "source": "PDF_P2"
+    },
+    {
+      "src": "DIS_T2D",
+      "type": "TREATED_BY",
+      "dst": "INT_CGM_TIR",
+      "note": "TIR >= 70% (70-180 mg/dL), TBR < 4%",
+      "source": "PDF_P2"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "CONTRAINDICATED_IN",
+      "dst": "CND_EGFR_LT30",
+      "note": "CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI khi eGFR < 30 mL/phút/1,73m2",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "CONTRAINDICATED_IN",
+      "dst": "CND_EGFR_30_44",
+      "note": "Không khởi trị mới; giảm 50% liều tối đa nếu đang dùng",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "CONTRAINDICATED_IN",
+      "dst": "CND_SURGERY_ACUTE",
+      "note": "Ngừng tạm khi phẫu thuật lớn / mất nước nặng",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_LACTIC_ACID",
+      "note": "Nguy cơ nhiễm toan lactic đe dọa tính mạng nếu tích tụ khi eGFR < 30",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "SUBSTITUTE_WHEN",
+      "dst": "DRG_SGLT2I",
+      "note": "Chuyển/phối hợp SGLT2i (bảo vệ thận-tim) hoặc DPP-4i khi eGFR giảm hoặc bất dung nạp",
+      "source": "WEB_VINMEC_REGIMEN"
+    },
+    {
+      "src": "DRG_METFORMIN",
+      "type": "SUBSTITUTE_WHEN",
+      "dst": "DRG_DPP4I",
+      "note": "Thay thế bằng nhóm DPP-4i chỉnh liều (hoặc Linagliptin) khi eGFR < 30",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_PIO",
+      "type": "CONTRAINDICATED_IN",
+      "dst": "CND_HF_III_IV",
+      "note": "CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI ở người suy tim độ III-IV do giữ nước",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_PIO",
+      "type": "SUBSTITUTE_WHEN",
+      "dst": "DRG_SGLT2I",
+      "note": "Ưu tiên thay Pioglitazone bằng SGLT2i hoặc GLP-1RA ở bệnh nhân suy tim",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_SGLT2I",
+      "type": "CONTRAINDICATED_IN",
+      "dst": "CND_SURGERY_ACUTE",
+      "note": "Ngừng tạm thời khi phẫu thuật, mất nước nặng hoặc bệnh cấp tính",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_SGLT2I",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_DKA_HHS",
+      "note": "Nguy cơ hiếm gặp euglycemic DKA (nhiễm toan ceton đường huyết bình thường)",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_SU",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_HYPOGLYCEMIA",
+      "note": "Kích thích tụy tiết insulin mạnh, dễ tụt đường huyết nếu bỏ bữa/suy thận",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_INSULIN",
+      "type": "MAY_CAUSE",
+      "dst": "CMP_HYPOGLYCEMIA",
+      "note": "Cấm tiêm khi đường huyết < 70 mg/dL; tránh cộng dồn liều IOB < 180 phút",
+      "source": "PDF_P3"
+    },
+    {
+      "src": "DRG_SU",
+      "type": "INTERACTS_WITH",
+      "dst": "RISK_SKIP_MEAL",
+      "note": "Uống rượu hoặc bỏ bữa sau khi dùng Sulfonylurea/Insulin gây hạ đường huyết sâu",
+      "source": "WEB_LONGCHAU_DRUGS"
+    },
+    {
+      "src": "CMP_HYPOGLYCEMIA",
+      "type": "MANAGED_BY",
+      "dst": "INT_RULE_15_15",
+      "note": "Khi người bệnh còn tỉnh: uống 15g đường nhanh -> đo lại sau 15 phút",
+      "source": "WEB_LONGCHAU_DRUGS"
+    },
+    {
+      "src": "CMP_HYPOGLYCEMIA",
+      "type": "MANAGED_BY",
+      "dst": "INT_ICU_115",
+      "note": "Khi lơ mơ/hôn mê: gọi 115 tiêm Glucagon/Glucose IV, cấm đổ qua miệng",
+      "source": "PDF_P4"
+    },
+    {
+      "src": "CMP_DKA_HHS",
+      "type": "MANAGED_BY",
+      "dst": "INT_ICU_115",
+      "note": "Ngừng thuốc uống, gọi 115 đưa ICU bù dịch NaCl 0.9%, Kali và Insulin tĩnh mạch",
+      "source": "PDF_P4"
+    },
+    {
+      "src": "CMP_RETINOPATHY",
+      "type": "PREVENTED_BY",
+      "dst": "INT_SCREEN_EYE_KIDNEY",
+      "note": "Soi đáy mắt giãn đồng tử tối thiểu 1 lần/năm",
+      "source": "PDF_P5"
+    },
+    {
+      "src": "CMP_NEPHROPATHY",
+      "type": "PREVENTED_BY",
+      "dst": "INT_SCREEN_EYE_KIDNEY",
+      "note": "Đo uACR và eGFR hàng năm; ưu tiên kiểm soát HA < 130/80 mmHg",
+      "source": "PDF_P5"
+    },
+    {
+      "src": "CMP_NEUROPATHY_FOOT",
+      "type": "PREVENTED_BY",
+      "dst": "INT_SCREEN_EYE_KIDNEY",
+      "note": "Khám sợi monofilament 10g/năm, kiểm tra bàn chân mỗi ngày, không đi chân trần",
+      "source": "PDF_P5"
+    },
+    {
+      "src": "CMP_CVD",
+      "type": "PREVENTED_BY",
+      "dst": "INT_BP_LIPID",
+      "note": "Kiểm soát HA & LDL-C kết hợp vận động >= 150 phút/tuần",
+      "source": "PDF_P2"
+    }
+  ],
+  "stats": {
+    "source_nodes": 7,
+    "chunk_nodes": 20,
+    "entity_nodes": 46,
+    "total_nodes": 73,
+    "semantic_relations": 59,
+    "chunk_source_edges": 20,
+    "chunk_entity_mentions": 225,
+    "total_relationships": 304
+  }
+}

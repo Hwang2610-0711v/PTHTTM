@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "project": "Kb_diabet + Bidirectional RAG Knowledge System",
+    "created_date": "2026-11-13",
+    "total_web_sources": 6,
+    "note": "Verified clinical facts collected via authoritative public health guidelines (WHO, CDC, ADA, Vinmec, Long Chau)."
+  },
+  "sources": [
+    {
+      "source_id": "WEB_WHO_2024",
+      "source_type": "WEB",
+      "publisher": "World Health Organization (WHO)",
+      "title": "Diabetes Fact Sheet & Diagnostic Criteria",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+      "language": "en/vi",
+      "sections": [
+        {
+          "section_id": "WHO_S1",
+          "heading": "Dịch tễ học toàn cầu và tác động tăng đường huyết (WHO Fact Sheet)",
+          "content": "Theo Tổ chức Y tế Thế giới (WHO), số người mắc bệnh đái tháo đường trên toàn cầu đã tăng từ 200 triệu người năm 1990 lên 830 triệu người năm 2022, tập trung chủ yếu ở các quốc gia thu nhập thấp và trung bình nơi tỷ lệ tiếp cận điều trị còn thấp; hơn một nửa số người mắc bệnh chưa sử dụng thuốc điều trị. Tăng đường huyết (hyperglycaemia) kéo dài chiếm khoảng 10% tổng số ca tử vong do tim mạch và gây tổn thương nghiêm trọng tim, mạch máu, mắt, thận và dây thần kinh, dẫn đến mù lòa, suy thận, nhồi máu cơ tim, đột quỵ và cắt cụt chi dưới.",
+          "entities": ["Diabetes Mellitus Type 2", "Hyperglycaemia", "Cardiovascular Disease", "Diabetic Retinopathy", "Diabetic Nephropathy", "Stroke", "Lower-Limb Amputation"]
+        },
+        {
+          "section_id": "WHO_S2",
+          "heading": "Ngưỡng chẩn đoán FPG, HbA1c và OGTT theo WHO",
+          "content": "WHO khuyến nghị ngưỡng chẩn đoán đái tháo đường: Glucose huyết tương lúc đói (FPG) >= 7.0 mmol/L (>= 126 mg/dL) sau nhịn ăn ít nhất 8 giờ; hoặc HbA1c >= 6.5% (>= 48 mmol/mol) bằng phương pháp chuẩn hóa có kiểm soát chất lượng (lưu ý tránh dùng HbA1c đơn độc khi có biến thể hemoglobin hoặc thiếu máu); hoặc Glucose huyết tương 2 giờ sau nghiệm pháp dung nạp glucose 75g đường uống (OGTT) >= 11.1 mmol/L (>= 200 mg/dL); hoặc Glucose ngẫu nhiên >= 11.1 mmol/L (>= 200 mg/dL) kèm triệu chứng kinh điển. Trường hợp không có triệu chứng rõ ràng cần lặp lại xét nghiệm ở ngày khác để xác nhận. Phòng ngừa và kiểm soát hiệu quả gồm chế độ ăn lành mạnh, vận động thể lực đều đặn, duy trì cân nặng hợp lý, bỏ thuốc lá và tầm soát biến chứng định kỳ.",
+          "entities": ["Fasting Plasma Glucose (FPG)", "HbA1c", "2h OGTT 75g", "Healthy Diet", "Physical Activity", "Screening Complications"]
+        }
+      ]
+    },
+    {
+      "source_id": "WEB_CDC_2025",
+      "source_type": "WEB",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "title": "Diabetes Testing: A1C, Fasting Blood Sugar & OGTT",
+      "url": "https://www.cdc.gov/diabetes/diabetes-testing/index.html",
+      "language": "en/vi",
+      "sections": [
+        {
+          "section_id": "CDC_S1",
+          "heading": "Xét nghiệm HbA1c và phân ngưỡng chẩn đoán theo CDC",
+          "content": "Theo Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (CDC), xét nghiệm A1C đo tỷ lệ phần trăm hemoglobin gắn đường trong hồng cầu, phản ánh mức đường huyết trung bình trong 2 đến 3 tháng qua (tương ứng vòng đời hồng cầu) và không cần nhịn ăn trước khi làm xét nghiệm. Ngưỡng phân loại A1C: Bình thường < 5.7%; Tiền đái tháo đường (Prediabetes) từ 5.7% đến 6.4%; Đái tháo đường >= 6.5%. Lưu ý thai kỳ, bệnh lý máu hoặc thể mang gen hồng cầu hình liềm (sickle cell trait) có thể làm sai lệch kết quả A1C nên cần dùng FPG hoặc OGTT thay thế.",
+          "entities": ["HbA1c", "Prediabetes", "Diabetes Mellitus Type 2", "Gestational Diabetes"]
+        },
+        {
+          "section_id": "CDC_S2",
+          "heading": "Đường huyết đói (FPG), OGTT và khuyến cáo tầm soát CDC",
+          "content": "Xét nghiệm đường huyết đói (Fasting Plasma Glucose - FPG, nhịn ăn ít nhất 8 giờ trừ nước lọc): Bình thường < 100 mg/dL; Tiền đái tháo đường từ 100 đến 125 mg/dL; Đái tháo đường >= 126 mg/dL. Nghiệm pháp dung nạp glucose đường uống 2 giờ (2h OGTT): Bình thường < 140 mg/dL; Tiền đái tháo đường 140 đến 199 mg/dL; Đái tháo đường >= 200 mg/dL. CDC khuyến cáo tầm soát cho người lớn từ 45 tuổi trở lên (hoặc người từ 35 tuổi trở lên / dưới 45 tuổi bị thừa cân béo phì kèm yếu tố nguy cơ như tăng huyết áp, ít vận động, tiền sử gia đình). Tiền đái tháo đường có thể đảo ngược bằng ăn uống lành mạnh, tăng vận động và giảm cân vừa phải.",
+          "entities": ["Fasting Plasma Glucose (FPG)", "2h OGTT 75g", "Prediabetes", "Overweight/Obesity", "Hypertension", "Lifestyle Intervention"]
+        }
+      ]
+    },
+    {
+      "source_id": "WEB_ADA_2025",
+      "source_type": "WEB",
+      "publisher": "American Diabetes Association (ADA)",
+      "title": "Diagnosis of Diabetes & Prediabetes Criteria",
+      "url": "https://diabetes.org/about-diabetes/diagnosis",
+      "language": "en/vi",
+      "sections": [
+        {
+          "section_id": "ADA_S1",
+          "heading": "Tiêu chuẩn chẩn đoán ADA: FPG, A1C, OGTT và xét nghiệm xác nhận",
+          "content": "Hiệp hội Đái tháo đường Hoa Kỳ (ADA) xác định 3 xét nghiệm chính gồm A1C, Đường huyết đói (FPG) và Nghiệm pháp dung nạp glucose 2 giờ (OGTT). Khi không có triệu chứng tăng đường huyết kinh điển (khát nhiều, tiểu nhiều, sụt cân không rõ nguyên nhân kèm đường huyết bất kỳ >= 200 mg/dL), bác sĩ cần lặp lại xét nghiệm hoặc dùng một xét nghiệm thứ hai vào ngày khác để khẳng định chẩn đoán. Tiền đái tháo đường bao gồm rối loạn đường huyết đói (IFG: 100-125 mg/dL), rối loạn dung nạp glucose (IGT: OGTT 2h 140-199 mg/dL) và HbA1c 5.7-6.4%.",
+          "entities": ["HbA1c", "Fasting Plasma Glucose (FPG)", "2h OGTT 75g", "Prediabetes", "Hyperglycaemia"]
+        }
+      ]
+    },
+    {
+      "source_id": "WEB_VINMEC_OVERVIEW",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+      "title": "Tiểu đường tuýp 2: Nguyên nhân, triệu chứng, chẩn đoán và điều trị",
+      "url": "https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042",
+      "language": "vi",
+      "sections": [
+        {
+          "section_id": "VINMEC_O1",
+          "heading": "Cơ chế bệnh sinh và yếu tố nguy cơ đái tháo đường type 2",
+          "content": "Theo Bệnh viện ĐKQT Vinmec, đái tháo đường type 2 đặc trưng bởi sự giảm chức năng tế bào beta đảo tụy tiến triển trên nền tảng đề kháng insulin (tế bào cơ thể sử dụng insulin kém hiệu quả, tụy phải tăng tiết bù trừ rồi suy kiệt dần). Yếu tố nguy cơ chính gồm thừa cân, béo phì, lối sống ít vận động, yếu tố di truyền (cha mẹ hoặc anh chị em ruột mắc bệnh), tuổi tác cao, tiền sử tiểu đường thai kỳ và hội chứng chuyển hóa. Triệu chứng kinh điển gồm khát nước thường xuyên, tiểu nhiều, thèm ăn nhiều, sụt cân không rõ nguyên nhân, mệt mỏi kéo dài, mờ mắt và vết thương lâu lành dễ nhiễm trùng.",
+          "entities": ["Insulin Resistance", "Beta-Cell Dysfunction", "Diabetes Mellitus Type 2", "Overweight/Obesity", "Physical Inactivity", "Family History", "Gestational Diabetes", "Classic Symptoms (4T)"]
+        },
+        {
+          "section_id": "VINMEC_O2",
+          "heading": "Biến chứng cấp tính và mạn tính theo hướng dẫn Vinmec",
+          "content": "Tăng đường huyết mạn tính gây tổn thương mạch máu lớn và mạch máu nhỏ cùng hệ thần kinh. Biến chứng cấp tính gồm hạ đường huyết (đường huyết tụt đột ngột dưới 4 mmol/L do quá liều thuốc, bỏ bữa, tập quá sức gây vã mồ hôi, chóng mặt, có thể hôn mê) và tăng đường huyết cấp tính / hôn mê tăng áp lực thẩm thấu (HHS) / nhiễm toan ceton (DKA). Biến chứng mạn tính gồm bệnh tim mạch xơ vữa (nhồi máu cơ tim, đột quỵ), bệnh thận đái tháo đường (suy thận mạn có thể phải chạy thận), bệnh thần kinh ngoại biên (tê bì, mất cảm giác tay chân), bệnh võng mạc mắt gây mù lòa và hội chứng bàn chân đái tháo đường dẫn đến loét, hoại tử, cắt cụt chi.",
+          "entities": ["Hypoglycemia", "Hyperosmolar Hyperglycemic State (HHS)", "Diabetic Ketoacidosis (DKA)", "Cardiovascular Disease", "Diabetic Nephropathy", "Peripheral Neuropathy", "Diabetic Retinopathy", "Diabetic Foot Ulcer"]
+        }
+      ]
+    },
+    {
+      "source_id": "WEB_VINMEC_REGIMEN",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Y tế ĐKQT Vinmec",
+      "title": "Phác đồ điều trị tiểu đường type 2",
+      "url": "https://www.vinmec.com/vie/bai-viet/phac-do-dieu-tri-tieu-duong-type-2-vi",
+      "language": "vi",
+      "sections": [
+        {
+          "section_id": "VINMEC_R1",
+          "heading": "Phác đồ điều trị toàn diện: Lối sống, Thuốc uống và Insulin",
+          "content": "Phác đồ điều trị tiểu đường type 2 tại Vinmec kết hợp đa mô thức nhằm duy trì HbA1c, đường huyết đói và sau ăn trong ngưỡng an toàn: (1) Dinh dưỡng khoa học: hạn chế tinh bột hấp thu nhanh, đường ngọt, gạo trắng xát kỹ và chất béo bão hòa/nội tạng; tăng cường rau xanh và chất xơ, chia nhỏ bữa ăn; (2) Vận động thể lực đều đặn tối thiểu 30 phút mỗi ngày (đi bộ, bơi lội, đạp xe) để tăng nhạy cảm insulin; (3) Thuốc uống hạ đường huyết (nhóm tăng nhạy insulin Metformin, kích thích tụy tiết insulin Sulfonylurea, ức chế SGLT2) theo chỉ định bác sĩ; (4) Liệu pháp tiêm Insulin ngoại sinh khi tế bào beta suy giảm nặng hoặc không đáp ứng thuốc uống; (5) Theo dõi đường huyết tại nhà, kiểm tra HbA1c định kỳ và kiểm soát huyết áp, mỡ máu.",
+          "entities": ["Healthy Diet", "Physical Activity", "Metformin", "Sulfonylurea (Gliclazide)", "SGLT2 Inhibitor", "Insulin Therapy", "HbA1c"]
+        }
+      ]
+    },
+    {
+      "source_id": "WEB_LONGCHAU_DRUGS",
+      "source_type": "WEB",
+      "publisher": "Hệ thống Nhà thuốc Long Châu",
+      "title": "10 biểu hiện và cách xử lý hạ đường huyết kịp thời + Hướng dẫn dùng thuốc tiểu đường",
+      "url": "https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html",
+      "language": "vi",
+      "sections": [
+        {
+          "section_id": "LONGCHAU_S1",
+          "heading": "Xử trí hạ đường huyết cấp tính theo Quy tắc 15-15",
+          "content": "Theo Nhà thuốc Long Châu, hạ đường huyết xảy ra khi đường huyết giảm dưới 70 mg/dL (< 3.9 mmol/L), biểu hiện chóng mặt, vã mồ hôi lạnh, run tay chân, tim đập nhanh, hồi hộp, nói lắp hoặc nặng hơn là lú lẫn, hôn mê. Xử trí tại nhà khi người bệnh còn tỉnh: (1) Bổ sung ngay 15g đường hấp thu nhanh (1/2 cốc nước hoa quả/nước ngọt có đường, 1-2 thìa mật ong hoặc 5-6 viên kẹo cứng); (2) Ngừng vận động và nghỉ ngơi 15-20 phút rồi đo lại đường huyết; (3) Lặp lại 15g đường nhanh nếu vẫn < 70 mg/dL; (4) Ăn nhẹ tinh bột hấp thu chậm (bánh mì, bánh quy) khi đã ổn định nếu xa bữa ăn chính. Nếu hôn mê tuyệt đối không cho uống qua miệng mà gọi cấp cứu 115.",
+          "entities": ["Hypoglycemia", "Rule 15-15", "Emergency 115"]
+        },
+        {
+          "section_id": "LONGCHAU_S2",
+          "heading": "Thời điểm dùng thuốc và cảnh báo lâm sàng (Metformin, Gliclazide, SGLT2, Insulin)",
+          "content": "Hướng dẫn thực hành dùng thuốc đái tháo đường từ Nhà thuốc Long Châu: (1) Metformin (Biguanide) giúp giảm sản xuất glucose tại gan và tăng nhạy insulin, ít gây hạ đường huyết đơn độc; uống ngay sau bữa ăn hoặc trong bữa ăn để giảm tác dụng phụ tiêu hóa (buồn nôn, tiêu chảy); dạng phóng thích kéo dài ER (Glucophage XR) phải nuốt nguyên viên, tuyệt đối không bẻ đôi hay nghiền nát; (2) Gliclazide (Sulfonylurea) kích thích tụy tiết insulin; viên thường uống trước ăn 15-30 phút, dạng MR (Diamicron MR) uống vào bữa sáng, có nguy cơ hạ đường huyết nếu bỏ bữa; (3) Thuốc ức chế SGLT2 (Empagliflozin, Dapagliflozin) đào thải glucose qua nước tiểu, bảo vệ tim-thận, uống 1 lần vào buổi sáng; (4) Insulin tiêm dưới da đúng thời điểm theo phác đồ bác sĩ, không tự ý chỉnh liều.",
+          "entities": ["Metformin", "Sulfonylurea (Gliclazide)", "SGLT2 Inhibitor", "Insulin Therapy", "Hypoglycemia"]
+        }
+      ]
+    }
+  ]
+}

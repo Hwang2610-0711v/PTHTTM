@@ -1,0 +1,14 @@
+SOURCE_ID: WEB_CDC_2025
+PUBLISHER: Centers for Disease Control and Prevention (CDC)
+TITLE: Diabetes Testing: A1C, Fasting Blood Sugar & OGTT
+URL: https://www.cdc.gov/diabetes/diabetes-testing/index.html
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Xét nghiệm HbA1c và phân ngưỡng chẩn đoán theo CDC
+Theo Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (CDC), xét nghiệm A1C đo tỷ lệ phần trăm hemoglobin gắn đường trong hồng cầu, phản ánh mức đường huyết trung bình trong 2 đến 3 tháng qua (tương ứng vòng đời hồng cầu) và không cần nhịn ăn trước khi làm xét nghiệm. Ngưỡng phân loại A1C: Bình thường < 5.7%; Tiền đái tháo đường (Prediabetes) từ 5.7% đến 6.4%; Đái tháo đường >= 6.5%. Lưu ý thai kỳ, bệnh lý máu hoặc thể mang gen hồng cầu hình liềm (sickle cell trait) có thể làm sai lệch kết quả A1C nên cần dùng FPG hoặc OGTT thay thế.
+Entities: BIO_FPG, BIO_HBA1C, BIO_OGTT, DIS_GDM, DIS_PREDIAB, DIS_T2D, Diabetes Mellitus Type 2, Gestational Diabetes, HbA1c, Prediabetes
+
+## Đường huyết đói (FPG), OGTT và khuyến cáo tầm soát CDC
+Xét nghiệm đường huyết đói (Fasting Plasma Glucose - FPG, nhịn ăn ít nhất 8 giờ trừ nước lọc): Bình thường < 100 mg/dL; Tiền đái tháo đường từ 100 đến 125 mg/dL; Đái tháo đường >= 126 mg/dL. Nghiệm pháp dung nạp glucose đường uống 2 giờ (2h OGTT): Bình thường < 140 mg/dL; Tiền đái tháo đường 140 đến 199 mg/dL; Đái tháo đường >= 200 mg/dL. CDC khuyến cáo tầm soát cho người lớn từ 45 tuổi trở lên (hoặc người từ 35 tuổi trở lên / dưới 45 tuổi bị thừa cân béo phì kèm yếu tố nguy cơ như tăng huyết áp, ít vận động, tiền sử gia đình). Tiền đái tháo đường có thể đảo ngược bằng ăn uống lành mạnh, tăng vận động và giảm cân vừa phải.
+Entities: 2h OGTT 75g, BIO_BMI_ASIA, BIO_FPG, BIO_OGTT, DIS_PREDIAB, DIS_T2D, Fasting Plasma Glucose (FPG), Hypertension, INT_BP_LIPID, INT_LIFESTYLE_150, Lifestyle Intervention, Overweight/Obesity, Prediabetes, RISK_AGE_45, RISK_FAMILY_HTN, RISK_OVERWEIGHT, RISK_SEDENTARY

@@ -1,0 +1,14 @@
+SOURCE_ID: WEB_LONGCHAU_DRUGS
+PUBLISHER: Hệ thống Nhà thuốc Long Châu
+TITLE: 10 biểu hiện và cách xử lý hạ đường huyết kịp thời + Hướng dẫn dùng thuốc tiểu đường
+URL: https://nhathuoclongchau.com.vn/bai-viet/10-bieu-hien-va-cach-xu-ly-ha-duong-huyet-kip-thoi-42197.html
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Xử trí hạ đường huyết cấp tính theo Quy tắc 15-15
+Theo Nhà thuốc Long Châu, hạ đường huyết xảy ra khi đường huyết giảm dưới 70 mg/dL (< 3.9 mmol/L), biểu hiện chóng mặt, vã mồ hôi lạnh, run tay chân, tim đập nhanh, hồi hộp, nói lắp hoặc nặng hơn là lú lẫn, hôn mê. Xử trí tại nhà khi người bệnh còn tỉnh: (1) Bổ sung ngay 15g đường hấp thu nhanh (1/2 cốc nước hoa quả/nước ngọt có đường, 1-2 thìa mật ong hoặc 5-6 viên kẹo cứng); (2) Ngừng vận động và nghỉ ngơi 15-20 phút rồi đo lại đường huyết; (3) Lặp lại 15g đường nhanh nếu vẫn < 70 mg/dL; (4) Ăn nhẹ tinh bột hấp thu chậm (bánh mì, bánh quy) khi đã ổn định nếu xa bữa ăn chính. Nếu hôn mê tuyệt đối không cho uống qua miệng mà gọi cấp cứu 115.
+Entities: CMP_HYPOGLYCEMIA, Emergency 115, Hypoglycemia, INT_ICU_115, INT_LIFESTYLE_150, INT_RULE_15_15, Rule 15-15, SYM_HYPO
+
+## Thời điểm dùng thuốc và cảnh báo lâm sàng (Metformin, Gliclazide, SGLT2, Insulin)
+Hướng dẫn thực hành dùng thuốc đái tháo đường từ Nhà thuốc Long Châu: (1) Metformin (Biguanide) giúp giảm sản xuất glucose tại gan và tăng nhạy insulin, ít gây hạ đường huyết đơn độc; uống ngay sau bữa ăn hoặc trong bữa ăn để giảm tác dụng phụ tiêu hóa (buồn nôn, tiêu chảy); dạng phóng thích kéo dài ER (Glucophage XR) phải nuốt nguyên viên, tuyệt đối không bẻ đôi hay nghiền nát; (2) Gliclazide (Sulfonylurea) kích thích tụy tiết insulin; viên thường uống trước ăn 15-30 phút, dạng MR (Diamicron MR) uống vào bữa sáng, có nguy cơ hạ đường huyết nếu bỏ bữa; (3) Thuốc ức chế SGLT2 (Empagliflozin, Dapagliflozin) đào thải glucose qua nước tiểu, bảo vệ tim-thận, uống 1 lần vào buổi sáng; (4) Insulin tiêm dưới da đúng thời điểm theo phác đồ bác sĩ, không tự ý chỉnh liều.
+Entities: CMP_HYPOGLYCEMIA, DIS_T2D, DRG_INSULIN, DRG_METFORMIN, DRG_SGLT2I, DRG_SU, Hypoglycemia, Insulin Therapy, Metformin, RISK_SKIP_MEAL, SGLT2 Inhibitor, SYM_DKA, Sulfonylurea (Gliclazide)

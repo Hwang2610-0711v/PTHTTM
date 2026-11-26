@@ -1,0 +1,8 @@
+[
+  {
+    "chunk_id": "WHO_S1",
+    "entity_id": "INT_BP_LIPID",
+    "confidence": 0.91,
+    "reason": "Verified co-occurrence between CVD mortality and BP/Lipid control"
+  }
+]

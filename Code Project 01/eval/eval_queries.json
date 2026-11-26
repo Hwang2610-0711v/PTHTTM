@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q01",
+    "category": "WEB_EPIDEMIOLOGY",
+    "query": "Số liệu người mắc đái tháo đường toàn cầu của WHO năm 2022 và tỷ lệ tử vong tim mạch do tăng đường huyết?",
+    "patient_profile": null,
+    "expected_chunks": ["WHO_S1"]
+  },
+  {
+    "id": "Q02",
+    "category": "WEB_DIAGNOSTICS",
+    "query": "Trường hợp nào không nên chỉ dùng xét nghiệm hemoglobin gắn đường A1C đơn độc mà phải đo lúc đói hoặc nghiệm pháp 75g?",
+    "patient_profile": null,
+    "expected_chunks": ["CDC_S1", "WHO_S2"]
+  },
+  {
+    "id": "Q03",
+    "category": "CROSS_SOURCE_SCREENING",
+    "query": "Người 38 tuổi cân nặng BMI 24 kg/m2 theo chuẩn Châu Á và đường lúc đói 110 mg/dL thuộc nhóm gì, đảo ngược ra sao?",
+    "patient_profile": {"fpg": 110, "bmi": 24.0},
+    "expected_chunks": ["CHK_PDF_P1_2", "CDC_S2"]
+  },
+  {
+    "id": "Q04",
+    "category": "PDF_TARGETS",
+    "query": "Mục tiêu theo dõi đường huyết liên tục trong dải 70-180 mg/dL (TIR), TBR và ngưỡng huyết áp ở người bệnh thận đái tháo đường?",
+    "patient_profile": null,
+    "expected_chunks": ["CHK_PDF_P2_1", "CHK_PDF_P2_2"]
+  },
+  {
+    "id": "Q05",
+    "category": "MULTIHOP_BRAND_RENAL",
+    "query": "Bệnh nhân đang dùng Glucophage mà xét nghiệm thận xuống mức 28 cần ngừng vì nguy cơ gì và chuyển sang hoạt chất nào?",
+    "patient_profile": {"egfr": 28},
+    "expected_chunks": ["CHK_PDF_P3_1", "CHK_PDF_P3_2", "VINMEC_R1"]
+  },
+  {
+    "id": "Q06",
+    "category": "MULTIHOP_HF_SAFETY",
+    "query": "Bệnh nhân tim mạch NYHA độ IV đang dùng nhóm TZD có bị cấm dùng không và chuyển sang nhóm nào?",
+    "patient_profile": {"heart_failure": true},
+    "expected_chunks": ["CHK_PDF_P3_2", "VINMEC_R1"]
+  },
+  {
+    "id": "Q07",
+    "category": "WEB_DRUG_TIMING",
+    "query": "Thời điểm uống viên Metformin phóng thích kéo dài ER, Gliclazide MR và thuốc ức chế SGLT2 để tránh kích ứng và tụt đường?",
+    "patient_profile": null,
+    "expected_chunks": ["LONGCHAU_S2", "CHK_PDF_P3_1", "CHK_PDF_P3_2"]
+  },
+  {
+    "id": "Q08",
+    "category": "MULTIHOP_BRAND_HYPO",
+    "query": "Người nhà uống Diamicron bị bỏ bữa trưa nay xuất hiện choáng vã mồ hôi khi còn tỉnh cần xử trí ngay bằng gì?",
+    "patient_profile": null,
+    "expected_chunks": ["LONGCHAU_S1", "CHK_PDF_P4_1"]
+  },
+  {
+    "id": "Q09",
+    "category": "MULTIHOP_BRAND_SURGERY",
+    "query": "Đang uống Jardiance hoặc Forxiga nhưng tuần tới lên bàn mổ cần tạm dừng để phòng hội chứng nguy hiểm nào?",
+    "patient_profile": {"acute_illness_or_surgery": true},
+    "expected_chunks": ["CHK_PDF_P3_2", "CHK_PDF_P4_2"]
+  },
+  {
+    "id": "Q10",
+    "category": "EMERGENCY_DKA_ICU",
+    "query": "Cấp cứu khi đường máu > 250 mg/dL kèm nôn nhiều, đau bụng dữ dội, hơi thở mùi táo chín và thở nhanh sâu Kussmaul?",
+    "patient_profile": null,
+    "expected_chunks": ["CHK_PDF_P4_2", "VINMEC_O2"]
+  },
+  {
+    "id": "Q11",
+    "category": "PDF_COMPLICATIONS_CARE",
+    "query": "Khám soi đáy mắt, xét nghiệm đạm niệu uACR hàng năm và chăm sóc bàn chân monofilament không đi chân trần?",
+    "patient_profile": null,
+    "expected_chunks": ["CHK_PDF_P5_1", "VINMEC_O2"]
+  },
+  {
+    "id": "Q12",
+    "category": "CROSS_SOURCE_LIFESTYLE",
+    "query": "Tỷ lệ tinh bột GI thấp (gạo lứt), lượng rau xanh, hạn chế muối và số phút tập thể dục hàng tuần cho người Việt?",
+    "patient_profile": null,
+    "expected_chunks": ["CHK_PDF_P5_2", "CHK_PDF_P1_2", "WHO_S2"]
+  }
+]

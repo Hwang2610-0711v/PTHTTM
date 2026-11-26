@@ -1,0 +1,14 @@
+SOURCE_ID: WEB_WHO_2024
+PUBLISHER: World Health Organization (WHO)
+TITLE: Diabetes Fact Sheet & Diagnostic Criteria
+URL: https://www.who.int/news-room/fact-sheets/detail/diabetes
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Dịch tễ học toàn cầu và tác động tăng đường huyết (WHO Fact Sheet)
+Theo Tổ chức Y tế Thế giới (WHO), số người mắc bệnh đái tháo đường trên toàn cầu đã tăng từ 200 triệu người năm 1990 lên 830 triệu người năm 2022, tập trung chủ yếu ở các quốc gia thu nhập thấp và trung bình nơi tỷ lệ tiếp cận điều trị còn thấp; hơn một nửa số người mắc bệnh chưa sử dụng thuốc điều trị. Tăng đường huyết (hyperglycaemia) kéo dài chiếm khoảng 10% tổng số ca tử vong do tim mạch và gây tổn thương nghiêm trọng tim, mạch máu, mắt, thận và dây thần kinh, dẫn đến mù lòa, suy thận, nhồi máu cơ tim, đột quỵ và cắt cụt chi dưới.
+Entities: CMP_CVD, CMP_NEPHROPATHY, CMP_NEUROPATHY_FOOT, CMP_RETINOPATHY, Cardiovascular Disease, DIS_T2D, Diabetes Mellitus Type 2, Diabetic Nephropathy, Diabetic Retinopathy, Hyperglycaemia, Lower-Limb Amputation, Stroke
+
+## Ngưỡng chẩn đoán FPG, HbA1c và OGTT theo WHO
+WHO khuyến nghị ngưỡng chẩn đoán đái tháo đường: Glucose huyết tương lúc đói (FPG) >= 7.0 mmol/L (>= 126 mg/dL) sau nhịn ăn ít nhất 8 giờ; hoặc HbA1c >= 6.5% (>= 48 mmol/mol) bằng phương pháp chuẩn hóa có kiểm soát chất lượng (lưu ý tránh dùng HbA1c đơn độc khi có biến thể hemoglobin hoặc thiếu máu); hoặc Glucose huyết tương 2 giờ sau nghiệm pháp dung nạp glucose 75g đường uống (OGTT) >= 11.1 mmol/L (>= 200 mg/dL); hoặc Glucose ngẫu nhiên >= 11.1 mmol/L (>= 200 mg/dL) kèm triệu chứng kinh điển. Trường hợp không có triệu chứng rõ ràng cần lặp lại xét nghiệm ở ngày khác để xác nhận. Phòng ngừa và kiểm soát hiệu quả gồm chế độ ăn lành mạnh, vận động thể lực đều đặn, duy trì cân nặng hợp lý, bỏ thuốc lá và tầm soát biến chứng định kỳ.
+Entities: 2h OGTT 75g, BIO_BMI_ASIA, BIO_FPG, BIO_HBA1C, BIO_OGTT, BIO_RPG, DIS_T2D, Fasting Plasma Glucose (FPG), HbA1c, Healthy Diet, INT_LIFESTYLE_150, Physical Activity, Screening Complications

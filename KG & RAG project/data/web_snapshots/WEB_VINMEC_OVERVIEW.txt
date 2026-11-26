@@ -1,0 +1,14 @@
+SOURCE_ID: WEB_VINMEC_OVERVIEW
+PUBLISHER: Hệ thống Y tế ĐKQT Vinmec
+TITLE: Tiểu đường tuýp 2: Nguyên nhân, triệu chứng, chẩn đoán và điều trị
+URL: https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042
+INGEST_MODE: verified_snapshot
+==============================================================================
+
+## Cơ chế bệnh sinh và yếu tố nguy cơ đái tháo đường type 2
+Theo Bệnh viện ĐKQT Vinmec, đái tháo đường type 2 đặc trưng bởi sự giảm chức năng tế bào beta đảo tụy tiến triển trên nền tảng đề kháng insulin (tế bào cơ thể sử dụng insulin kém hiệu quả, tụy phải tăng tiết bù trừ rồi suy kiệt dần). Yếu tố nguy cơ chính gồm thừa cân, béo phì, lối sống ít vận động, yếu tố di truyền (cha mẹ hoặc anh chị em ruột mắc bệnh), tuổi tác cao, tiền sử tiểu đường thai kỳ và hội chứng chuyển hóa. Triệu chứng kinh điển gồm khát nước thường xuyên, tiểu nhiều, thèm ăn nhiều, sụt cân không rõ nguyên nhân, mệt mỏi kéo dài, mờ mắt và vết thương lâu lành dễ nhiễm trùng.
+Entities: BIO_BMI_ASIA, BIO_RPG, Beta-Cell Dysfunction, Classic Symptoms (4T), DIS_GDM, DIS_T2D, DRG_INSULIN, Diabetes Mellitus Type 2, Family History, Gestational Diabetes, INT_LIFESTYLE_150, Insulin Resistance, Overweight/Obesity, Physical Inactivity, RISK_OVERWEIGHT, RISK_SEDENTARY, SYM_4T, SYM_BLUR_FATIGUE
+
+## Biến chứng cấp tính và mạn tính theo hướng dẫn Vinmec
+Tăng đường huyết mạn tính gây tổn thương mạch máu lớn và mạch máu nhỏ cùng hệ thần kinh. Biến chứng cấp tính gồm hạ đường huyết (đường huyết tụt đột ngột dưới 4 mmol/L do quá liều thuốc, bỏ bữa, tập quá sức gây vã mồ hôi, chóng mặt, có thể hôn mê) và tăng đường huyết cấp tính / hôn mê tăng áp lực thẩm thấu (HHS) / nhiễm toan ceton (DKA). Biến chứng mạn tính gồm bệnh tim mạch xơ vữa (nhồi máu cơ tim, đột quỵ), bệnh thận đái tháo đường (suy thận mạn có thể phải chạy thận), bệnh thần kinh ngoại biên (tê bì, mất cảm giác tay chân), bệnh võng mạc mắt gây mù lòa và hội chứng bàn chân đái tháo đường dẫn đến loét, hoại tử, cắt cụt chi.
+Entities: CMP_CVD, CMP_DKA_HHS, CMP_HYPOGLYCEMIA, CMP_NEPHROPATHY, CMP_NEUROPATHY_FOOT, CMP_RETINOPATHY, Cardiovascular Disease, DIS_T2D, Diabetic Foot Ulcer, Diabetic Ketoacidosis (DKA), Diabetic Nephropathy, Diabetic Retinopathy, Hyperosmolar Hyperglycemic State (HHS), Hypoglycemia, Peripheral Neuropathy, RISK_SKIP_MEAL, SYM_HYPO
